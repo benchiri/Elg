@@ -1,55 +1,74 @@
-export default function PremiumApp() { return ( <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black text-white"> <header className="px-6 py-5 flex justify-between items-center border-b border-white/10"> <h1 className="text-2xl font-bold tracking-wide">LuxeFlow</h1> <button className="px-5 py-2 rounded-2xl bg-white text-black font-semibold shadow-lg hover:scale-105 transition"> Get Started </button> </header>
+/* PROJECT DIRECTORY
 
-<main className="px-6 py-12 max-w-6xl mx-auto">
-    <section className="grid md:grid-cols-2 gap-10 items-center">
+src/ ├── App.jsx ├── main.jsx ├── components/ │    ├── Navbar.jsx │    ├── HeroSection.jsx │    └── Services.jsx ├── pages/ │    └── Home.jsx ├── assets/ │    └── images/ └── styles/ └── global.css
+
+Paste this code inside App.jsx */
+
+export default function PremiumApp() { const stats = [ { title: "Projects", value: "150+" }, { title: "Clients", value: "80+" }, { title: "Success Rate", value: "98%" } ];
+
+const services = [ "Modern Website Design", "Mobile App UI", "Business Dashboard", "Real Estate Landing Pages" ];
+
+return ( <div className="min-h-screen bg-black text-white"> <div className="max-w-6xl mx-auto px-6 py-8"> {/* Navbar */} <nav className="flex items-center justify-between mb-16"> <h1 className="text-3xl font-bold tracking-wide">NovaLux</h1> <button className="bg-white text-black px-6 py-3 rounded-2xl font-semibold shadow-lg"> Start Now </button> </nav>
+
+{/* Hero */}
+    <section className="grid md:grid-cols-2 gap-10 items-center mb-20">
       <div>
         <p className="text-sm uppercase tracking-[0.3em] text-white/60 mb-3">
-          Premium Experience
+          Premium Digital Experience
         </p>
         <h2 className="text-5xl md:text-6xl font-bold leading-tight mb-6">
-          Build Beautiful Things Faster
+          Elegant App That Actually Works
         </h2>
         <p className="text-white/70 text-lg mb-8 leading-relaxed">
-          A modern elegant app design that looks premium, feels smooth,
-          and is ready to use instantly with no extra setup needed.
+          Beautiful, fast and smooth. Built for real users with a premium
+          dashboard, clean layout and strong first impression.
         </p>
 
-        <div className="flex gap-4 flex-wrap">
-          <button className="px-6 py-3 rounded-2xl bg-white text-black font-semibold hover:scale-105 transition">
-            Launch App
+        <div className="flex flex-wrap gap-4">
+          <button className="bg-white text-black px-6 py-3 rounded-2xl font-semibold">
+            Launch
           </button>
-          <button className="px-6 py-3 rounded-2xl border border-white/20 hover:bg-white/10 transition">
-            Learn More
+          <button className="border border-white/20 px-6 py-3 rounded-2xl">
+            Explore
           </button>
         </div>
       </div>
 
-      <div className="bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10 shadow-2xl">
-        <div className="space-y-4">
-          <div className="p-5 rounded-2xl bg-white/5 border border-white/10">
-            <h3 className="font-semibold text-lg">Smart Dashboard</h3>
-            <p className="text-white/60 mt-2">
-              Clean interface with premium visuals and smooth layout.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-white/5 border border-white/10">
-            <h3 className="font-semibold text-lg">Fast Performance</h3>
-            <p className="text-white/60 mt-2">
-              Optimized to feel fast and modern across all devices.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-white/5 border border-white/10">
-            <h3 className="font-semibold text-lg">Elegant UI</h3>
-            <p className="text-white/60 mt-2">
-              Designed to impress users with a luxury app experience.
-            </p>
-          </div>
+      <div className="bg-white/5 border border-white/10 rounded-3xl p-6 shadow-2xl backdrop-blur-xl">
+        <h3 className="text-xl font-semibold mb-6">Live Overview</h3>
+        <div className="grid grid-cols-3 gap-4">
+          {stats.map((item, index) => (
+            <div
+              key={index}
+              className="bg-white/5 rounded-2xl p-4 border border-white/10"
+            >
+              <p className="text-white/60 text-sm">{item.title}</p>
+              <p className="text-2xl font-bold mt-2">{item.value}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
-  </main>
+
+    {/* Services */}
+    <section>
+      <h3 className="text-3xl font-bold mb-8">What You Get</h3>
+      <div className="grid md:grid-cols-2 gap-6">
+        {services.map((service, index) => (
+          <div
+            key={index}
+            className="p-6 rounded-3xl border border-white/10 bg-white/5"
+          >
+            <h4 className="text-xl font-semibold">{service}</h4>
+            <p className="text-white/60 mt-2">
+              Premium design quality with smooth user experience and modern
+              business-ready presentation.
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
 </div>
 
-) }
+); }
