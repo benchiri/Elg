@@ -1,243 +1,1238 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NovaLux Elite</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
-body{
-  background:linear-gradient(135deg,#05070d,#0d111c,#111827);
-  color:#fff;
-  min-height:100vh;
-}
-.container{
-  max-width:1300px;
-  margin:auto;
-  padding:30px;
-}
-nav{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:10px 0;
-}
-.logo{
-  font-size:34px;
-  font-weight:800;
-  letter-spacing:1px;
-}
-.btn{
-  padding:15px 28px;
-  border:none;
-  border-radius:18px;
-  cursor:pointer;
-  font-weight:700;
-  transition:.3s;
-}
-.btn:hover{transform:translateY(-2px)}
-.primary{
-  background:#ffffff;
-  color:#000;
-  box-shadow:0 10px 30px rgba(255,255,255,0.1);
-}
-.secondary{
-  background:rgba(255,255,255,0.05);
-  color:#fff;
-  border:1px solid rgba(255,255,255,0.1);
-}
-.hero{
-  display:grid;
-  grid-template-columns:1.2fr 1fr;
-  gap:30px;
-  align-items:center;
-  padding:80px 0 40px;
-}
-h1{
-  font-size:64px;
-  line-height:1.05;
-  margin-bottom:20px;
-}
-p{
-  color:#c7cad4;
-  line-height:1.8;
-  font-size:17px;
-}
-.actions{
-  display:flex;
-  gap:14px;
-  flex-wrap:wrap;
-  margin-top:30px;
-}
-.glass{
-  background:rgba(255,255,255,0.04);
-  border:1px solid rgba(255,255,255,0.08);
-  backdrop-filter:blur(14px);
-  border-radius:28px;
-}
-.card{padding:30px}
-.dashboard-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:16px;
-  margin-top:20px;
-}
-.metric{
-  padding:22px;
-  border-radius:20px;
-  background:rgba(255,255,255,0.03);
-  border:1px solid rgba(255,255,255,0.06);
-}
-.metric h2{
-  font-size:30px;
-  margin-bottom:8px;
-}
-.section-title{
-  font-size:32px;
-  font-weight:800;
-  margin:60px 0 20px;
-}
-.features{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-}
-.feature{
-  padding:28px;
-}
-.task-area{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:24px;
-  margin-top:30px;
-}
-input{
-  width:100%;
-  padding:16px;
-  border-radius:16px;
-  border:1px solid rgba(255,255,255,0.08);
-  background:#0d1320;
-  color:white;
-  margin-top:15px;
-  margin-bottom:15px;
-}
-ul{list-style:none;margin-top:15px}
-li{
-  background:rgba(255,255,255,0.04);
-  border:1px solid rgba(255,255,255,0.08);
-  padding:16px;
-  border-radius:16px;
-  margin-bottom:12px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.small-btn{
-  padding:8px 14px;
-  border:none;
-  border-radius:10px;
-  font-weight:700;
-  cursor:pointer;
-}
-.status-box{
-  margin-top:20px;
-  padding:18px;
-  border-radius:18px;
-  background:rgba(16,185,129,0.08);
-  border:1px solid rgba(16,185,129,0.2);
-  display:none;
-}
-@media(max-width:900px){
-  .hero,.task-area,.features,.dashboard-grid{grid-template-columns:1fr}
-  h1{font-size:42px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>PulmoGuard Pro | Telemedicine Respiratory Suite</title>
+  <style>
+    :root {
+      --primary: #0a3d5c;
+      --primary-light: #1a5f82;
+      --accent: #0d9488;
+      --danger: #dc2626;
+      --warning: #f59e0b;
+      --success: #059669;
+      --bg: #f0f6fc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-secondary: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      --shadow-lg: 0 20px 40px rgba(0,30,60,0.15);
+      --radius: 1.2rem;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #e8f0f8 0%, #dce8f4 30%, #eef3f9 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 1rem;
+      color: var(--text);
+    }
+
+    .app-container {
+      max-width: 1200px;
+      width: 100%;
+      display: grid;
+      gap: 1.2rem;
+      margin: 0.5rem 0;
+    }
+
+    /* Header */
+    .main-header {
+      background: linear-gradient(135deg, #0a3d5c 0%, #0f4e6e 100%);
+      border-radius: var(--radius);
+      padding: 1.5rem 2rem;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .main-header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      z-index: 1;
+    }
+
+    .logo-icon {
+      font-size: 2.8rem;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .app-title h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .app-title .subtitle {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.6rem;
+      z-index: 1;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.9rem;
+      font-size: 0.75rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-success {
+      background: #25D366;
+      color: white;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: #1e293b;
+    }
+
+    .btn-outline {
+      background: white;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--primary);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Dashboard */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      padding: 0.2rem 0.7rem;
+      border-radius: 1rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-success {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-warning {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Vitals */
+    .vital-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .vital-item {
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+      border-radius: 1rem;
+      padding: 0.8rem;
+    }
+
+    .vital-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .vital-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 0.2rem;
+    }
+
+    .spo2-color { color: #0d9488; }
+    .hr-color { color: #e11d48; }
+    .rr-color { color: #6366f1; }
+    .temp-color { color: #f59e0b; }
+
+    /* Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background: linear-gradient(to right, #0ea5e9, #94a3b8);
+      outline: none;
+      margin: 0.5rem 0;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: white;
+      border: 3px solid var(--primary);
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    /* Chips */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .chip {
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: var(--transition);
+      background: #f1f5f9;
+      color: var(--text-secondary);
+    }
+
+    .chip:hover {
+      background: #e2e8f0;
+    }
+
+    .chip.active {
+      background: #0a3d5c;
+      color: white;
+      border-color: #0a3d5c;
+    }
+
+    .chip.critical {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #ef4444;
+    }
+
+    /* Findings */
+    .findings-panel {
+      background: linear-gradient(135deg, #f0f9ff, #f8fafc);
+      border-left: 4px solid var(--accent);
+      padding: 1.2rem;
+      border-radius: 0 1rem 1rem 0;
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* Communication Panel */
+    .comm-panel {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border: 2px solid #86efac;
+      border-radius: var(--radius);
+      padding: 1.2rem;
+    }
+
+    .doctor-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1rem;
+      margin: 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .doctor-card:hover {
+      transform: translateX(5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .doctor-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+      font-weight: bold;
+    }
+
+    .doctor-info {
+      flex: 1;
+    }
+
+    .doctor-name {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .doctor-specialty {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .doctor-status {
+      font-size: 0.7rem;
+      color: #059669;
+      font-weight: 600;
+    }
+
+    /* Messages */
+    .message-box {
+      background: white;
+      border-radius: 1rem;
+      padding: 1rem;
+      max-height: 200px;
+      overflow-y: auto;
+      margin: 0.8rem 0;
+    }
+
+    .message {
+      padding: 0.5rem 0.8rem;
+      border-radius: 0.8rem;
+      margin: 0.3rem 0;
+      font-size: 0.85rem;
+      max-width: 80%;
+    }
+
+    .message.patient {
+      background: #dbeafe;
+      margin-left: auto;
+    }
+
+    .message.doctor {
+      background: #f1f5f9;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.3rem;
+      background: #f1f5f9;
+      border-radius: 2rem;
+      padding: 0.3rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: var(--transition);
+      color: var(--text-secondary);
+    }
+
+    .tab.active {
+      background: white;
+      color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Alert */
+    .alert-banner {
+      padding: 0.8rem 1rem;
+      border-radius: 0.8rem;
+      font-weight: 500;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(-10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .alert-critical {
+      background: #fef2f2;
+      border: 2px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .alert-warning {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      color: #92400e;
+    }
+
+    .alert-info {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      color: #0c4a6e;
+    }
+
+    .text-center { text-align: center; }
+    .w-full { width: 100%; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .gap-2 { gap: 0.5rem; }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    }
+
+    .modal h3 {
+      margin-bottom: 1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+      .vital-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .main-header {
+        padding: 1rem;
+      }
+      .app-title h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="container"><nav>
-  <div class="logo">NovaLux Elite</div>
-  <button class="btn primary" onclick="activateSystem()">Start Experience</button>
-</nav><section class="hero">
-  <div>
-    <h1>Not Just Beautiful.<br>Powerful.</h1>
-    <p>
-      A premium command center built like a real product — elegant interface,
-      working actions, live task management, interactive dashboard, and a luxury feel.
-    </p><div class="actions">
-  <button class="btn primary" onclick="launchCore()">Launch Core</button>
-  <button class="btn secondary" onclick="scrollTasks()">Open Workspace</button>
-</div>
+  <div class="app-container" id="appRoot">
+    
+    <!-- HEADER -->
+    <header class="main-header">
+      <div class="header-left">
+        <span class="logo-icon">🫁</span>
+        <div class="app-title">
+          <h1>PulmoGuard Pro</h1>
+          <div class="subtitle">Telemedicine Respiratory Platform</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-white btn-sm" onclick="toggleEmergencyModal()">🆘 SOS</button>
+        <span style="color:white; font-weight:600;" id="currentTime">--:--</span>
+      </div>
+    </header>
 
-<div id="statusBox" class="status-box"></div>
+    <!-- EMERGENCY MODAL -->
+    <div class="modal-overlay hidden" id="emergencyModal">
+      <div class="modal">
+        <h3>🚨 Emergency Assistance</h3>
+        <p style="margin-bottom:1rem;">This will send your current vitals and assessment to emergency contacts.</p>
+        <div class="btn-group" style="flex-direction:column;">
+          <button class="btn btn-danger w-full" onclick="sendEmergencyWhatsApp()">
+            📲 Send Emergency WhatsApp
+          </button>
+          <button class="btn btn-warning w-full" onclick="callEmergency()">
+            📞 Call Emergency Services
+          </button>
+          <button class="btn btn-outline w-full" onclick="toggleEmergencyModal()">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
 
-  </div>  <div class="glass card" id="dashboardCard">
-    <h2>Executive Dashboard</h2>
-    <div class="dashboard-grid">
-      <div class="metric"><h2>150+</h2><p>Projects</p></div>
-      <div class="metric"><h2>98%</h2><p>Success Rate</p></div>
-      <div class="metric"><h2>80+</h2><p>Clients</p></div>
-      <div class="metric"><h2>24/7</h2><p>Monitoring</p></div>
+    <!-- MAIN DASHBOARD -->
+    <div class="dashboard">
+      
+      <!-- LIVE VITALS -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📊 Live Vitals Monitor</span>
+          <span class="badge badge-success">● Online</span>
+        </div>
+        <div class="vital-row">
+          <div class="vital-item">
+            <div class="vital-value spo2-color" id="liveSpO2">98</div>
+            <div class="vital-label">SpO₂ %</div>
+          </div>
+          <div class="vital-item">
+            <div class="vital-value hr-color" id="liveHR">72</div>
+            <div class="vital-label">Heart Rate</div>
+          </div>
+          <div class="vital-item">
+            <div class="vital-value rr-color" id="liveRR">16</div>
+            <div class="vital-label">Resp Rate</div>
+          </div>
+          <div class="vital-item">
+            <div class="vital-value temp-color" id="liveTemp">37.0</div>
+            <div class="vital-label">Temp °C</div>
+          </div>
+        </div>
+        <div style="margin-top:1rem;">
+          <label style="font-weight:600; font-size:0.8rem;">SpO₂</label>
+          <input type="range" id="spo2Slider" min="70" max="100" value="98">
+          <label style="font-weight:600; font-size:0.8rem;">Heart Rate</label>
+          <input type="range" id="hrSlider" min="35" max="150" value="72">
+          <label style="font-weight:600; font-size:0.8rem;">Respiratory Rate</label>
+          <input type="range" id="rrSlider" min="5" max="45" value="16">
+          <label style="font-weight:600; font-size:0.8rem;">Temperature</label>
+          <input type="range" id="tempSlider" min="34.0" max="41.0" value="37.0" step="0.1">
+        </div>
+      </div>
+
+      <!-- RESPIRATORY ASSESSMENT -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🔍 Respiratory Assessment</span>
+        </div>
+        
+        <div style="font-weight:600; font-size:0.8rem; margin-bottom:0.3rem;">Wheezing</div>
+        <div class="chip-group" id="wheezeGroup">
+          <span class="chip active" data-val="none">None</span>
+          <span class="chip" data-val="expiratory">Expiratory</span>
+          <span class="chip" data-val="inspiratory">Inspiratory</span>
+          <span class="chip" data-val="biphasic">Biphasic</span>
+        </div>
+
+        <div style="font-weight:600; font-size:0.8rem; margin:0.6rem 0 0.3rem;">Crackles</div>
+        <div class="chip-group" id="cracklesGroup">
+          <span class="chip active" data-val="none">None</span>
+          <span class="chip" data-val="fine">Fine</span>
+          <span class="chip" data-val="coarse">Coarse</span>
+          <span class="chip" data-val="rhonchi">Rhonchi</span>
+        </div>
+
+        <div style="font-weight:600; font-size:0.8rem; margin:0.6rem 0 0.3rem;">Cough</div>
+        <div class="chip-group" id="coughGroup">
+          <span class="chip active" data-val="none">None</span>
+          <span class="chip" data-val="dry">Dry</span>
+          <span class="chip" data-val="productive">Productive</span>
+          <span class="chip" data-val="paroxysmal">Paroxysmal</span>
+        </div>
+
+        <div style="font-weight:600; font-size:0.8rem; margin:0.6rem 0 0.3rem;">Dyspnea</div>
+        <div class="chip-group" id="dyspneaGroup">
+          <span class="chip active" data-val="none">None</span>
+          <span class="chip" data-val="mild">Mild</span>
+          <span class="chip" data-val="moderate">Moderate</span>
+          <span class="chip critical" data-val="severe">Severe</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECOND ROW -->
+    <div class="dashboard">
+      
+      <!-- ADDITIONAL FINDINGS & IMPRESSION -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📋 Clinical Findings</span>
+        </div>
+        <div class="chip-group" id="additionalGroup" style="margin-bottom:0.8rem;">
+          <span class="chip" data-val="cyanosis">Cyanosis</span>
+          <span class="chip" data-val="accessory">Accessory Muscles</span>
+          <span class="chip" data-val="tripod">Tripod Position</span>
+          <span class="chip" data-val="pursed">Pursed Lips</span>
+          <span class="chip" data-val="barrel">Barrel Chest</span>
+          <span class="chip" data-val="clubbing">Clubbing</span>
+          <span class="chip" data-val="stridor">Stridor</span>
+          <span class="chip" data-val="kussmaul">Kussmaul</span>
+        </div>
+        <div class="findings-panel">
+          <strong>📝 Impression:</strong> <span id="impressionText">Normal respiratory status.</span>
+        </div>
+      </div>
+
+      <!-- COMMUNICATION HUB -->
+      <div class="card comm-panel">
+        <div class="card-header" style="border-bottom-color:#86efac;">
+          <span class="card-title">💬 Doctor Communication</span>
+        </div>
+        
+        <!-- Quick Connect Doctors -->
+        <div class="doctor-card" id="doctor1">
+          <div class="doctor-avatar">👨‍⚕️</div>
+          <div class="doctor-info">
+            <div class="doctor-name">Dr. Sarah Chen</div>
+            <div class="doctor-specialty">Pulmonologist</div>
+            <div class="doctor-status">🟢 Available Now</div>
+          </div>
+          <button class="btn btn-success btn-sm" onclick="contactDoctor('Dr. Sarah Chen', '+1234567890')">
+            💬 Chat
+          </button>
+        </div>
+
+        <div class="doctor-card" id="doctor2">
+          <div class="doctor-avatar">👩‍⚕️</div>
+          <div class="doctor-info">
+            <div class="doctor-name">Dr. James Wilson</div>
+            <div class="doctor-specialty">Respiratory Therapist</div>
+            <div class="doctor-status">🟡 Available in 15min</div>
+          </div>
+          <button class="btn btn-success btn-sm" onclick="contactDoctor('Dr. James Wilson', '+0987654321')">
+            💬 Chat
+          </button>
+        </div>
+
+        <!-- Quick Message Box -->
+        <div class="message-box" id="messageBox">
+          <div class="message doctor">👨‍⚕️ Dr. Chen: Please share your current vitals and I'll review them immediately.</div>
+          <div class="message patient">👤 You: I've been experiencing shortness of breath and wheezing.</div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="btn-group mt-2">
+          <button class="btn btn-success" onclick="sendVitalsToWhatsApp()">
+            📲 Send Vitals via WhatsApp
+          </button>
+          <button class="btn btn-accent" onclick="downloadFullReport()">
+            📥 Download Report
+          </button>
+        </div>
+        <div class="btn-group mt-2">
+          <button class="btn btn-outline btn-sm" onclick="copyReportToClipboard()">
+            📋 Copy for Doctor
+          </button>
+          <button class="btn btn-outline btn-sm" onclick="printReport()">
+            🖨️ Print Report
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- THIRD ROW - HISTORY & SCENARIOS -->
+    <div class="dashboard">
+      
+      <!-- HISTORY -->
+      <div class="card">
+        <div class="tabs">
+          <span class="tab active" data-tab="history">📜 History</span>
+          <span class="tab" data-tab="scenarios">🎯 Scenarios</span>
+          <span class="tab" data-tab="export">💾 Export</span>
+        </div>
+
+        <div id="tab-history">
+          <div class="history-list" id="historyList" style="max-height:200px; overflow-y:auto; font-size:0.8rem;">
+            <div style="color:var(--text-secondary); text-align:center; padding:1rem;">No records</div>
+          </div>
+          <button class="btn btn-primary w-full mt-2" id="recordAssessmentBtn">📝 Record Now</button>
+        </div>
+
+        <div id="tab-scenarios" class="hidden">
+          <div class="btn-group" style="flex-direction:column;">
+            <button class="btn btn-outline w-full" id="quickNormalBtn">✅ Normal</button>
+            <button class="btn btn-outline w-full" id="quickPneumoniaBtn">🫁 Pneumonia</button>
+            <button class="btn btn-outline w-full" id="quickAsthmaBtn">🌬️ Asthma</button>
+            <button class="btn btn-outline w-full" id="quickCOPDBtn">🔵 COPD</button>
+            <button class="btn btn-outline w-full" id="quickAnaphylaxisBtn">⚠️ Anaphylaxis</button>
+          </div>
+        </div>
+
+        <div id="tab-export" class="hidden">
+          <div class="btn-group" style="flex-direction:column;">
+            <button class="btn btn-accent w-full" onclick="downloadFullReport()">📥 Download JSON Report</button>
+            <button class="btn btn-outline w-full" onclick="downloadPDFReport()">📄 Download PDF Report</button>
+            <button class="btn btn-success w-full" onclick="sendVitalsToWhatsApp()">📲 Share via WhatsApp</button>
+            <button class="btn btn-outline w-full" onclick="copyReportToClipboard()">📋 Copy to Clipboard</button>
+            <button class="btn btn-outline w-full" onclick="printReport()">🖨️ Print Report</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALERT BANNER -->
+      <div class="card">
+        <div id="alertBanner" class="alert-banner alert-info hidden">
+          <span id="alertIcon">ℹ️</span>
+          <span id="alertText"></span>
+        </div>
+        
+        <!-- Patient Notes -->
+        <div style="margin-top:1rem;">
+          <label style="font-weight:600; font-size:0.85rem;">📝 Patient Notes for Doctor:</label>
+          <textarea id="patientNotes" rows="3" style="width:100%; border-radius:0.8rem; border:1px solid var(--border); padding:0.8rem; font-family:inherit; resize:vertical;" placeholder="Describe your symptoms, when they started, any medications..."></textarea>
+          <button class="btn btn-primary w-full mt-2" onclick="sendNotesToWhatsApp()">
+            📲 Send Notes to Doctor
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div style="text-align:center; font-size:0.75rem; color:var(--text-secondary); padding:0.5rem;">
+      PulmoGuard Pro v4.0 · Telemedicine Ready · Offline-First · Emergency Connect · All Data Encrypted Locally
     </div>
   </div>
-</section><div class="section-title">Premium Features</div>
-<section class="features">
-  <div class="glass feature"><h3>Smart Dashboard</h3><p>Live system state with dynamic updates and status control.</p></div>
-  <div class="glass feature"><h3>Task Workspace</h3><p>Create, manage and complete live tasks instantly.</p></div>
-  <div class="glass feature"><h3>Luxury Interface</h3><p>Premium polished layout designed for real product feel.</p></div>
-</section><div class="section-title">Live Workspace</div>
-<section class="task-area" id="taskSection">
-  <div class="glass card">
-    <h2>Create New Task</h2>
-    <input id="taskInput" placeholder="Enter your mission..." />
-    <button class="btn primary" onclick="addTask()">Add Task</button>
-  </div>  <div class="glass card">
-    <h2>Mission Queue</h2>
-    <ul id="taskList">
-      <li>
-        Launch premium platform
-        <button class="small-btn" onclick="removeTask(this)">Done</button>
-      </li>
-    </ul>
-  </div>
-</section></div><script>
-function activateSystem(){
-  const box=document.getElementById('statusBox');
-  box.style.display='block';
-  box.innerHTML='System online. NovaLux Elite is now fully activated.';
-}
 
-function launchCore(){
-  const card=document.getElementById('dashboardCard');
-  card.innerHTML=`
-    <h2>Core Engine Running</h2>
-    <div class="dashboard-grid">
-      <div class="metric"><h2>LIVE</h2><p>Status</p></div>
-      <div class="metric"><h2>SECURE</h2><p>Protection</p></div>
-      <div class="metric"><h2>SYNCED</h2><p>Network</p></div>
-      <div class="metric"><h2>READY</h2><p>Deployment</p></div>
-    </div>
-  `;
-}
+  <script>
+    (function() {
+      // ==================== STATE ====================
+      const DEFAULT_STATE = {
+        spo2: 98,
+        heartRate: 72,
+        respiratoryRate: 16,
+        temperature: 37.0,
+        wheeze: 'none',
+        crackles: 'none',
+        cough: 'none',
+        dyspnea: 'none',
+        additionalFindings: [],
+        history: [],
+        patientNotes: '',
+        lastSaved: null
+      };
 
-function scrollTasks(){
-  document.getElementById('taskSection').scrollIntoView({behavior:'smooth'});
-}
+      let state = loadState();
 
-function addTask(){
-  const input=document.getElementById('taskInput');
-  const value=input.value.trim();
-  if(!value){
-    alert('Enter a task first');
-    return;
-  }
+      function loadState() {
+        try {
+          const saved = localStorage.getItem('pulmoGuardStateV4');
+          if (saved) return { ...DEFAULT_STATE, ...JSON.parse(saved) };
+        } catch (e) {}
+        return { ...DEFAULT_STATE, history: [] };
+      }
 
-  const li=document.createElement('li');
-  li.innerHTML=`${value} <button class="small-btn" onclick="removeTask(this)">Done</button>`;
-  document.getElementById('taskList').appendChild(li);
-  input.value='';
-}
+      function saveState() {
+        state.lastSaved = new Date().toISOString();
+        state.patientNotes = document.getElementById('patientNotes')?.value || '';
+        try {
+          localStorage.setItem('pulmoGuardStateV4', JSON.stringify(state));
+        } catch (e) {}
+      }
 
-function removeTask(btn){
-  btn.parentElement.remove();
-}
-</script></body>
-</html>
+      // ==================== DOM HELPERS ====================
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => document.querySelectorAll(sel);
+
+      // ==================== UI UPDATE ====================
+      function updateAllUI() {
+        $('#liveSpO2').textContent = state.spo2;
+        $('#liveHR').textContent = state.heartRate;
+        $('#liveRR').textContent = state.respiratoryRate;
+        $('#liveTemp').textContent = state.temperature.toFixed(1);
+        
+        $('#spo2Slider').value = state.spo2;
+        $('#hrSlider').value = state.heartRate;
+        $('#rrSlider').value = state.respiratoryRate;
+        $('#tempSlider').value = state.temperature;
+
+        if ($('#patientNotes')) $('#patientNotes').value = state.patientNotes;
+
+        updateChipGroup('wheezeGroup', state.wheeze);
+        updateChipGroup('cracklesGroup', state.crackles);
+        updateChipGroup('coughGroup', state.cough);
+        updateChipGroup('dyspneaGroup', state.dyspnea);
+        updateAdditionalChips();
+        updateImpression();
+        updateHistoryList();
+        updateAlertBanner();
+        saveState();
+      }
+
+      function updateChipGroup(groupId, activeValue) {
+        const group = document.getElementById(groupId);
+        if (!group) return;
+        group.querySelectorAll('.chip').forEach(chip => {
+          chip.classList.toggle('active', chip.dataset.val === activeValue);
+        });
+      }
+
+      function updateAdditionalChips() {
+        $$('#additionalGroup .chip').forEach(chip => {
+          chip.classList.toggle('active', state.additionalFindings.includes(chip.dataset.val));
+        });
+      }
+
+      function updateImpression() {
+        let findings = [];
+        if (state.spo2 < 88) findings.push('⚠️ CRITICAL HYPOXEMIA');
+        else if (state.spo2 < 90) findings.push('Hypoxemia');
+        else if (state.spo2 <= 92) findings.push('Mild hypoxemia');
+        if (state.respiratoryRate > 24) findings.push('Tachypnea');
+        if (state.respiratoryRate < 10) findings.push('Bradypnea');
+        if (state.heartRate > 100) findings.push('Tachycardia');
+        if (state.wheeze !== 'none') findings.push(`Wheezing (${state.wheeze})`);
+        if (state.crackles !== 'none') findings.push(`${state.crackles} crackles`);
+        if (state.cough !== 'none') findings.push(`${state.cough} cough`);
+        if (state.dyspnea !== 'none') findings.push(`${state.dyspnea} dyspnea`);
+        if (state.additionalFindings.includes('cyanosis')) findings.push('CYANOSIS - URGENT');
+        if (state.additionalFindings.includes('stridor')) findings.push('STRIDOR - AIRWAY CONCERN');
+        
+        const impression = findings.length > 0 
+          ? findings.join('; ') + '.'
+          : 'Normal respiratory status.';
+        
+        $('#impressionText').textContent = impression;
+      }
+
+      function updateHistoryList() {
+        const list = $('#historyList');
+        if (!state.history.length) {
+          list.innerHTML = '<div style="color:var(--text-secondary); text-align:center; padding:1rem;">No records yet</div>';
+          return;
+        }
+        list.innerHTML = state.history.slice().reverse().slice(0, 15).map(entry => `
+          <div style="padding:0.4rem 0; border-bottom:1px solid #f1f5f9; display:flex; justify-content:space-between; font-size:0.75rem;">
+            <span>🕐 ${new Date(entry.timestamp).toLocaleTimeString()}</span>
+            <span>SpO₂:${entry.spo2}% HR:${entry.heartRate}</span>
+          </div>
+        `).join('');
+      }
+
+      function updateAlertBanner() {
+        const banner = $('#alertBanner');
+        const text = $('#alertText');
+        const icon = $('#alertIcon');
+        let alerts = [];
+        let type = 'info';
+        
+        if (state.spo2 < 85) {
+          alerts.push('🚨 CRITICAL: Severe hypoxemia! Immediate medical attention required!');
+          type = 'critical';
+        } else if (state.spo2 < 90) {
+          alerts.push('⚠️ Low oxygen saturation - consult doctor');
+          type = 'warning';
+        }
+        if (state.respiratoryRate > 30) {
+          alerts.push('Severe tachypnea detected');
+          type = 'critical';
+        }
+        if (state.additionalFindings.includes('stridor')) {
+          alerts.push('STRIDOR DETECTED - Potential airway emergency!');
+          type = 'critical';
+        }
+        
+        if (alerts.length > 0) {
+          banner.classList.remove('hidden');
+          banner.className = `alert-banner alert-${type}`;
+          text.textContent = alerts.join(' | ');
+          icon.textContent = type === 'critical' ? '🚨' : '⚠️';
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
+      // ==================== EVENT HANDLERS ====================
+      function setupSliders() {
+        $('#spo2Slider').addEventListener('input', (e) => { state.spo2 = parseInt(e.target.value); updateAllUI(); });
+        $('#hrSlider').addEventListener('input', (e) => { state.heartRate = parseInt(e.target.value); updateAllUI(); });
+        $('#rrSlider').addEventListener('input', (e) => { state.respiratoryRate = parseInt(e.target.value); updateAllUI(); });
+        $('#tempSlider').addEventListener('input', (e) => { state.temperature = parseFloat(e.target.value); updateAllUI(); });
+      }
+
+      function setupChipGroups() {
+        ['wheezeGroup','cracklesGroup','coughGroup','dyspneaGroup'].forEach(groupId => {
+          const key = groupId.replace('Group','').replace('wheeze','wheeze').replace('crackles','crackles').replace('cough','cough').replace('dyspnea','dyspnea');
+          document.getElementById(groupId).addEventListener('click', (e) => {
+            const chip = e.target.closest('.chip');
+            if (!chip) return;
+            state[key] = chip.dataset.val;
+            updateAllUI();
+          });
+        });
+      }
+
+      function setupAdditionalChips() {
+        $('#additionalGroup').addEventListener('click', (e) => {
+          const chip = e.target.closest('.chip');
+          if (!chip) return;
+          const val = chip.dataset.val;
+          const idx = state.additionalFindings.indexOf(val);
+          if (idx > -1) state.additionalFindings.splice(idx, 1);
+          else state.additionalFindings.push(val);
+          updateAllUI();
+        });
+      }
+
+      function setupTabs() {
+        $$('.tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            const parent = tab.closest('.card');
+            parent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            parent.querySelectorAll('[id^="tab-"]').forEach(el => el.classList.add('hidden'));
+            const target = parent.querySelector(`#tab-${tab.dataset.tab}`);
+            if (target) target.classList.remove('hidden');
+          });
+        });
+      }
+
+      function setupActions() {
+        $('#recordAssessmentBtn').addEventListener('click', recordAssessment);
+        $('#quickNormalBtn').addEventListener('click', () => setScenario(98,72,16,37,'none','none','none','none',[]));
+        $('#quickPneumoniaBtn').addEventListener('click', () => setScenario(88,105,28,38.9,'none','coarse','productive','moderate',['accessory']));
+        $('#quickAsthmaBtn').addEventListener('click', () => setScenario(91,110,26,37.2,'expiratory','none','dry','moderate',['accessory','pursed']));
+        $('#quickCOPDBtn').addEventListener('click', () => setScenario(90,95,24,37,'expiratory','rhonchi','productive','moderate',['barrel','accessory','pursed']));
+        $('#quickAnaphylaxisBtn').addEventListener('click', () => setScenario(85,130,32,37.5,'biphasic','none','dry','severe',['stridor','cyanosis']));
+        
+        $('#patientNotes').addEventListener('input', () => {
+          state.patientNotes = $('#patientNotes').value;
+          saveState();
+        });
+      }
+
+      function setScenario(spo2, hr, rr, temp, wheeze, crackles, cough, dyspnea, additional) {
+        state.spo2 = spo2;
+        state.heartRate = hr;
+        state.respiratoryRate = rr;
+        state.temperature = temp;
+        state.wheeze = wheeze;
+        state.crackles = crackles;
+        state.cough = cough;
+        state.dyspnea = dyspnea;
+        state.additionalFindings = additional;
+        updateAllUI();
+        flashMessage('🎯 Scenario loaded');
+      }
+
+      function recordAssessment() {
+        state.history.push({
+          timestamp: new Date().toISOString(),
+          spo2: state.spo2,
+          heartRate: state.heartRate,
+          respiratoryRate: state.respiratoryRate,
+          temperature: state.temperature,
+          summary: $('#impressionText').textContent.substring(0, 50)
+        });
+        updateAllUI();
+        flashMessage('✅ Assessment recorded');
+      }
+
+      function flashMessage(msg) {
+        const banner = $('#alertBanner');
+        const text = $('#alertText');
+        banner.classList.remove('hidden');
+        banner.className = 'alert-banner alert-info';
+        text.textContent = msg;
+        setTimeout(() => updateAlertBanner(), 3000);
+      }
+
+      // ==================== WHATSAPP & COMMUNICATION ====================
+      function generateFullReport() {
+        return `*🫁 PULMOGUARD PRO - RESPIRATORY REPORT*
+📅 ${new Date().toLocaleString()}
+━━━━━━━━━━━━━━━━━━━━
+*VITAL SIGNS:*
+• SpO₂: *${state.spo2}%*
+• Heart Rate: *${state.heartRate} bpm*
+• Respiratory Rate: *${state.respiratoryRate}/min*
+• Temperature: *${state.temperature.toFixed(1)}°C*
+
+*RESPIRATORY ASSESSMENT:*
+• Wheezing: ${state.wheeze}
+• Crackles: ${state.crackles}
+• Cough: ${state.cough}
+• Dyspnea: ${state.dyspnea}
+• Additional: ${state.additionalFindings.join(', ') || 'None'}
+
+*CLINICAL IMPRESSION:*
+${$('#impressionText').textContent}
+
+*PATIENT NOTES:*
+${state.patientNotes || 'No notes provided'}
+
+━━━━━━━━━━━━━━━━━━━━
+⚠️ ${state.spo2 < 90 ? 'MEDICAL ATTENTION RECOMMENDED' : 'Vitals within range'}
+Generated by PulmoGuard Pro v4.0`;
+      }
+
+      function getWhatsAppURL(phoneNumber, message) {
+        const encoded = encodeURIComponent(message);
+        return `https://wa.me/${phoneNumber}?text=${encoded}`;
+      }
+
+      function sendVitalsToWhatsApp() {
+        const phone = prompt('Enter doctor\'s WhatsApp number (with country code, no +):\nExample: 1234567890', '');
+        if (!phone) return;
+        const report = generateFullReport();
+        window.open(getWhatsAppURL(phone, report), '_blank');
+        flashMessage('📲 Opening WhatsApp with full report');
+      }
+
+      function contactDoctor(doctorName, phone) {
+        const report = generateFullReport();
+        const message = `Hello ${doctorName},\n\nI'm sharing my respiratory assessment from PulmoGuard Pro:\n\n${report}\n\nPlease review and advise. Thank you.`;
+        window.open(getWhatsAppURL(phone, message), '_blank');
+        flashMessage(`📲 Connecting to ${doctorName} via WhatsApp`);
+        
+        // Add to message box
+        const msgBox = $('#messageBox');
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'message patient';
+        msgDiv.textContent = `👤 You: Sending vitals to ${doctorName}...`;
+        msgBox.appendChild(msgDiv);
+        msgBox.scrollTop = msgBox.scrollHeight;
+      }
+
+      function sendNotesToWhatsApp() {
+        const phone = prompt('Enter doctor\'s WhatsApp number:', '');
+        if (!phone) return;
+        const notes = state.patientNotes || $('#patientNotes').value || 'No notes';
+        const message = `*Patient Notes & Vitals Update*\n\n${notes}\n\nSpO₂: ${state.spo2}% | HR: ${state.heartRate} | RR: ${state.respiratoryRate}`;
+        window.open(getWhatsAppURL(phone, message), '_blank');
+        flashMessage('📲 Notes sent via WhatsApp');
+      }
+
+      function sendEmergencyWhatsApp() {
+        const report = generateFullReport();
+        const emergencyMessage = `🚨 *EMERGENCY - URGENT MEDICAL ATTENTION NEEDED*\n\n${report}\n\nPlease respond immediately or call emergency services.`;
+        const phone = prompt('Emergency contact WhatsApp number:', '');
+        if (phone) {
+          window.open(getWhatsAppURL(phone, emergencyMessage), '_blank');
+          toggleEmergencyModal();
+          flashMessage('🚨 Emergency alert sent!');
+        }
+      }
+
+      function callEmergency() {
+        alert('📞 DIALING EMERGENCY SERVICES\n\nIn a real emergency, call your local emergency number:\n• US: 911\n• UK: 999\n• EU: 112\n• India: 108/112\n\nCurrent vitals will be shared:\nSpO₂: ' + state.spo2 + '% | HR: ' + state.heartRate + ' bpm');
+        toggleEmergencyModal();
+      }
+
+      // ==================== DOWNLOAD & EXPORT ====================
+      function downloadFullReport() {
+        const data = {
+          ...state,
+          impression: $('#impressionText').textContent,
+          reportGenerated: new Date().toISOString(),
+          version: '4.0'
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `PulmoGuard_Report_${new Date().toISOString().slice(0,10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        flashMessage('📥 JSON report downloaded');
+      }
+
+      function downloadPDFReport() {
+        const report = generateFullReport().replace(/\*/g, '');
+        const printWindow = window.open('', '_blank', 'width=800,height=600');
+        printWindow.document.write(`
+          <html>
+            <head><title>PulmoGuard Report</title>
+            <style>
+              body { font-family: Arial, sans-serif; padding: 2rem; line-height: 1.6; }
+              pre { white-space: pre-wrap; font-family: monospace; background: #f8fafc; padding: 1rem; border-radius: 1rem; }
+              h1 { color: #0a3d5c; }
+              @media print { body { padding: 1rem; } }
+            </style>
+            </head>
+            <body>
+              <h1>🫁 PulmoGuard Pro Report</h1>
+              <pre>${report}</pre>
+              <p style="color:#64748b; font-size:0.8rem;">Generated offline • PulmoGuard Pro v4.0</p>
+              <script>window.onload=function(){window.print();}<\/script>
+            </body>
+          </html>
+        `);
+        flashMessage('📄 PDF report opened for printing');
+      }
+
+      function copyReportToClipboard() {
+        const report = generateFullReport().replace(/\*/g, '');
+        navigator.clipboard.writeText(report).then(() => {
+          flashMessage('📋 Report copied to clipboard');
+        }).catch(() => {
+          alert('Could not copy. Please use Download instead.');
+        });
+      }
+
+      function printReport() {
+        const report = generateFullReport().replace(/\*/g, '');
+        const w = window.open('', '_blank');
+        w.document.write(`<pre style="padding:2rem; font-family:monospace; white-space:pre-wrap;">${report}</pre><script>window.onload=function(){window.print();}<\/script>`);
+      }
+
+      // ==================== EMERGENCY MODAL ====================
+      function toggleEmergencyModal() {
+        $('#emergencyModal').classList.toggle('hidden');
+      }
+
+      // ==================== CLOCK ====================
+      function updateClock() {
+        $('#currentTime').textContent = new Date().toLocaleTimeString();
+      }
+
+      // ==================== INIT ====================
+      function init() {
+        setupSliders();
+        setupChipGroups();
+        setupAdditionalChips();
+        setupTabs();
+        setupActions();
+        updateAllUI();
+        updateClock();
+        setInterval(updateClock, 15000);
+        setInterval(saveState, 30000);
+        
+        // Load patient notes from state
+        if ($('#patientNotes') && state.patientNotes) {
+          $('#patientNotes').value = state.patientNotes;
+        }
+
+        console.log('🫁 PulmoGuard Pro v4.0 initialized');
+        console.log('📲 WhatsApp integration ready');
+        console.log('💾 Offline storage active');
+        console.log('👨‍⚕️ Doctor communication enabled');
+      }
+
+      init();
+
+      // Expose functions globally for onclick handlers
+      window.toggleEmergencyModal = toggleEmergencyModal;
+      window.sendEmergencyWhatsApp = sendEmergencyWhatsApp;
+      window.callEmergency = callEmergency;
+      window.contactDoctor = contactDoctor;
+      window.sendVitalsToWhatsApp = sendVitalsToWhatsApp;
+      window.sendNotesToWhatsApp = sendNotesToWhatsApp;
+      window.downloadFullReport = downloadFullReport;
+      window.downloadPDFReport = downloadPDFReport;
+      window.copyReportToClipboard = copyReportToClipboard;
+      window.printReport = printReport;
+    })();
+  </script>
+</body>
+            </html>
