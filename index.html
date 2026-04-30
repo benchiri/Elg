@@ -2,170 +2,92 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NovaLux Premium App</title>
+  <title>NovaLux Pro</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }body {
-  background: #0a0a0a;
-  color: white;
-  min-height: 100vh;
-}
-
-.container {
-  max-width: 1200px;
-  margin: auto;
-  padding: 30px;
-}
-
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 60px;
-}
-
-.logo {
-  font-size: 32px;
-  font-weight: bold;
-}
-
-.btn {
-  background: white;
-  color: black;
-  padding: 14px 28px;
-  border: none;
-  border-radius: 14px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.hero {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: center;
-}
-
-h1 {
-  font-size: 54px;
-  margin-bottom: 20px;
-}
-
-p {
-  color: #cfcfcf;
-  line-height: 1.7;
-  margin-bottom: 20px;
-}
-
-.card {
-  background: #151515;
-  border: 1px solid #2a2a2a;
-  border-radius: 20px;
-  padding: 25px;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  margin-top: 20px;
-}
-
-.stat-box {
-  background: #1d1d1d;
-  padding: 20px;
-  border-radius: 16px;
-  text-align: center;
-}
-
-.services {
-  margin-top: 80px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.service-box {
-  background: #151515;
-  padding: 25px;
-  border-radius: 20px;
-  border: 1px solid #2a2a2a;
-}
-
-@media (max-width: 768px) {
-  .hero,
-  .services,
-  .stats {
-    grid-template-columns: 1fr;
-  }
-
-  h1 {
-    font-size: 38px;
-  }
-}
-
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+    body{background:#0b0b0f;color:#fff;min-height:100vh}
+    .container{max-width:1200px;margin:auto;padding:24px}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+    .logo{font-size:30px;font-weight:700}
+    .btn{padding:14px 24px;border:none;border-radius:14px;font-weight:700;cursor:pointer}
+    .primary{background:#fff;color:#000}
+    .secondary{background:transparent;color:#fff;border:1px solid #333}
+    .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;padding:60px 0}
+    h1{font-size:54px;line-height:1.1;margin-bottom:18px}
+    p{color:#c8c8c8;line-height:1.7}
+    .actions{display:flex;gap:14px;margin-top:24px;flex-wrap:wrap}
+    .card,.box{background:#15151c;border:1px solid #242430;border-radius:22px}
+    .card{padding:28px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+    .box{padding:20px;text-align:center}
+    .services{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:60px}
+    .service{padding:24px}
+    .hidden{display:none}
+    .status{margin-top:20px;padding:16px;border-radius:16px;background:#101820;border:1px solid #223}
+    @media(max-width:768px){
+      .hero,.services,.stats{grid-template-columns:1fr}
+      h1{font-size:38px}
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <nav>
-      <div class="logo">NovaLux</div>
-      <button class="btn">Start Now</button>
+      <div class="logo">NovaLux Pro</div>
+      <button class="btn primary" onclick="startNow()">Start Now</button>
     </nav><section class="hero">
   <div>
     <h1>Elegant App That Actually Works</h1>
     <p>
-      Beautiful, fast and smooth. Built for real users with a premium
-      dashboard, clean layout and strong first impression.
+      Premium dashboard experience with real working buttons, smooth layout,
+      live interaction and a professional modern interface.
     </p>
-    <button class="btn">Launch App</button>
+    <div class="actions">
+      <button class="btn primary" onclick="launchApp()">Launch App</button>
+      <button class="btn secondary" onclick="showServices()">Explore Services</button>
+    </div>
+    <div id="statusBox" class="status hidden"></div>
   </div>
 
-  <div class="card">
-    <h2>Live Overview</h2>
+  <div class="card" id="dashboardCard">
+    <h2>Live Dashboard</h2>
     <div class="stats">
-      <div class="stat-box">
-        <h3>150+</h3>
-        <p>Projects</p>
-      </div>
-      <div class="stat-box">
-        <h3>80+</h3>
-        <p>Clients</p>
-      </div>
-      <div class="stat-box">
-        <h3>98%</h3>
-        <p>Success</p>
-      </div>
+      <div class="box"><h3>150+</h3><p>Projects</p></div>
+      <div class="box"><h3>80+</h3><p>Clients</p></div>
+      <div class="box"><h3>98%</h3><p>Success</p></div>
     </div>
   </div>
 </section>
 
-<section class="services">
-  <div class="service-box">
-    <h3>Modern Website Design</h3>
-    <p>Premium design for business and personal brands.</p>
-  </div>
-
-  <div class="service-box">
-    <h3>Mobile App UI</h3>
-    <p>Luxury mobile interfaces with smooth user experience.</p>
-  </div>
-
-  <div class="service-box">
-    <h3>Business Dashboard</h3>
-    <p>Clean dashboard system with elegant presentation.</p>
-  </div>
-
-  <div class="service-box">
-    <h3>Landing Pages</h3>
-    <p>High-converting landing pages for serious businesses.</p>
-  </div>
+<section class="services" id="servicesSection">
+  <div class="card service"><h3>Website Design</h3><p>Clean premium websites for brands and businesses.</p></div>
+  <div class="card service"><h3>Mobile App UI</h3><p>Modern interfaces with luxury feel and smooth experience.</p></div>
+  <div class="card service"><h3>Business Dashboard</h3><p>Powerful dashboard layouts with clear reporting.</p></div>
+  <div class="card service"><h3>Landing Pages</h3><p>High-converting pages built for serious results.</p></div>
 </section>
 
-  </div>
-</body>
+  </div>  <script>
+    function startNow(){
+      const box=document.getElementById('statusBox');
+      box.classList.remove('hidden');
+      box.innerHTML='Welcome to NovaLux Pro. Your premium workspace is now ready.';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function launchApp(){
+      const card=document.getElementById('dashboardCard');
+      card.innerHTML=`
+        <h2>System Activated</h2>
+        <div class="stats">
+          <div class="box"><h3>LIVE</h3><p>Status</p></div>
+          <div class="box"><h3>24/7</h3><p>Support</p></div>
+          <div class="box"><h3>SECURE</h3><p>Protection</p></div>
+        </div>
+      `;
+    }
+
+    function showServices(){
+      document.getElementById('servicesSection').scrollIntoView({behavior:'smooth'});
+    }
+  </script></body>
 </html>
