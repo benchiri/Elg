@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-  <title>PulmoGuard Pro | Complete Respiratory Telemedicine Suite</title>
+  <title>PulmoGuard Pro | Respiratory Telemedicine Suite</title>
   <style>
     :root {
       --primary: #0a3d5c;
@@ -40,9 +40,8 @@
       gap: 1.2rem;
     }
 
-    /* Header */
     .main-header {
-      background: linear-gradient(135deg, #0a3d5c 0%, #0f4e6e 100%);
+      background: linear-gradient(135deg, #075E54 0%, #128C7E 50%, #25D366 100%);
       border-radius: var(--radius);
       padding: 1.5rem 2rem;
       color: white;
@@ -52,12 +51,26 @@
       flex-wrap: wrap;
       gap: 1rem;
       box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .main-header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+      border-radius: 50%;
     }
 
     .header-left {
       display: flex;
       align-items: center;
       gap: 0.8rem;
+      z-index: 1;
     }
 
     .logo-icon {
@@ -78,7 +91,8 @@
 
     .app-title .subtitle {
       font-size: 0.85rem;
-      opacity: 0.9;
+      opacity: 0.95;
+      font-weight: 500;
     }
 
     .header-badges {
@@ -86,6 +100,7 @@
       gap: 0.6rem;
       align-items: center;
       flex-wrap: wrap;
+      z-index: 1;
     }
 
     .badge {
@@ -99,14 +114,14 @@
     }
 
     .badge-whatsapp {
-      background: var(--whatsapp);
-      color: white;
+      background: white;
+      color: #075E54;
     }
 
-    .badge-offline {
-      background: rgba(255,255,255,0.2);
+    .badge-phone {
+      background: rgba(255,255,255,0.25);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.3);
+      border: 1px solid rgba(255,255,255,0.4);
     }
 
     .pulse-dot {
@@ -122,7 +137,6 @@
       50% { opacity: 0.4; }
     }
 
-    /* Buttons */
     .btn {
       padding: 0.6rem 1.2rem;
       border-radius: 2rem;
@@ -151,7 +165,7 @@
     .btn-danger { background: var(--danger); color: white; }
     .btn-warning { background: var(--warning); color: #1e293b; }
     .btn-outline { background: white; border: 2px solid var(--primary); color: var(--primary); }
-    .btn-white { background: white; color: var(--primary); }
+    .btn-white { background: white; color: #075E54; }
 
     .btn-group {
       display: flex;
@@ -159,7 +173,6 @@
       flex-wrap: wrap;
     }
 
-    /* Cards */
     .dashboard {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -195,7 +208,6 @@
       gap: 0.5rem;
     }
 
-    /* Vitals */
     .vital-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -240,7 +252,6 @@
     .rr-color { color: #6366f1; }
     .temp-color { color: #f59e0b; }
 
-    /* Sliders */
     input[type="range"] {
       -webkit-appearance: none;
       width: 100%;
@@ -262,7 +273,6 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
 
-    /* Chips */
     .chip-group {
       display: flex;
       flex-wrap: wrap;
@@ -282,10 +292,9 @@
     }
 
     .chip:hover { background: #e2e8f0; }
-    .chip.active { background: #0a3d5c; color: white; border-color: #0a3d5c; }
+    .chip.active { background: #075E54; color: white; border-color: #075E54; }
     .chip.danger { background: #fee2e2; color: #991b1b; border-color: #ef4444; }
 
-    /* WhatsApp Chat Panel */
     .whatsapp-panel {
       background: #e5ddd5;
       border-radius: var(--radius);
@@ -294,7 +303,7 @@
     }
 
     .whatsapp-header {
-      background: var(--whatsapp-dark);
+      background: #075E54;
       color: white;
       padding: 0.8rem 1rem;
       display: flex;
@@ -383,7 +392,6 @@
       justify-content: center;
     }
 
-    /* Doctor Cards */
     .doctor-card {
       display: flex;
       align-items: center;
@@ -411,7 +419,7 @@
       width: 45px;
       height: 45px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      background: linear-gradient(135deg, #075E54, #25D366);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -427,7 +435,6 @@
     .status-online { color: #059669; }
     .status-busy { color: #f59e0b; }
 
-    /* Alert Banners */
     .alert {
       padding: 0.8rem 1rem;
       border-radius: 0.8rem;
@@ -449,7 +456,6 @@
     .alert-info { background: #f0f9ff; border: 2px solid #bae6fd; color: #0c4a6e; }
     .alert-success { background: #f0fdf4; border: 2px solid #bbf7d0; color: #166534; }
 
-    /* Tabs */
     .tabs {
       display: flex;
       gap: 0.3rem;
@@ -473,7 +479,6 @@
 
     .tab.active { background: white; color: var(--primary); box-shadow: var(--shadow); }
 
-    /* Modal */
     .modal-overlay {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
@@ -514,7 +519,18 @@
 
     textarea:focus {
       outline: none;
-      border-color: var(--primary);
+      border-color: #075E54;
+    }
+
+    .phone-highlight {
+      background: #f0fdf4;
+      border: 2px solid #25D366;
+      border-radius: 1rem;
+      padding: 0.8rem;
+      text-align: center;
+      font-weight: 700;
+      color: #075E54;
+      font-size: 1.1rem;
     }
 
     @media (max-width: 768px) {
@@ -533,15 +549,20 @@
         <span class="logo-icon">🫁</span>
         <div class="app-title">
           <h1>PulmoGuard Pro</h1>
-          <div class="subtitle">Respiratory Telemedicine Platform</div>
+          <div class="subtitle">Respiratory Telemedicine • 24/7 Doctor Access</div>
         </div>
       </div>
       <div class="header-badges">
-        <span class="badge badge-whatsapp">💬 WhatsApp Connected</span>
-        <span class="badge badge-offline"><span class="pulse-dot"></span> Offline Ready</span>
+        <span class="badge badge-whatsapp">💬 WhatsApp: 0753711672</span>
+        <span class="badge badge-phone"><span class="pulse-dot"></span> Online</span>
         <span id="currentTime" style="color:white; font-weight:600;">--:--</span>
       </div>
     </header>
+
+    <!-- MAIN CONTACT NUMBER DISPLAY -->
+    <div class="phone-highlight">
+      📲 <strong>Primary Medical Contact: 0753711672</strong> — Tap any WhatsApp button to connect instantly
+    </div>
 
     <!-- MAIN DASHBOARD -->
     <div class="dashboard">
@@ -549,8 +570,8 @@
       <!-- VITALS CARD -->
       <div class="card">
         <div class="card-header">
-          <span class="card-title">📊 Live Vitals</span>
-          <button class="btn btn-sm btn-whatsapp" onclick="quickShareVitals()">📲 Quick Share</button>
+          <span class="card-title">📊 Live Vitals Monitor</span>
+          <button class="btn btn-sm btn-whatsapp" onclick="quickShareVitals()">📲 Share Vitals</button>
         </div>
         <div class="vital-grid">
           <div class="vital-box" id="spo2Box">
@@ -587,24 +608,24 @@
         <div class="whatsapp-header">
           <div class="avatar">👨‍⚕️</div>
           <div>
-            <div style="font-weight:700;">Dr. Sarah Chen</div>
-            <div style="font-size:0.75rem; opacity:0.9;">Pulmonologist • Online</div>
+            <div style="font-weight:700;">Medical Doctor</div>
+            <div style="font-size:0.75rem; opacity:0.9;">📱 0753711672 • Available 24/7</div>
           </div>
         </div>
         <div class="whatsapp-body" id="whatsappChat">
           <div class="message received">
-            👨‍⚕️ <strong>Dr. Chen:</strong> Hello! I'm here to review your respiratory assessment. Please share your vitals and symptoms.
-            <span class="time">10:30 AM</span>
+            👨‍⚕️ <strong>Doctor:</strong> Welcome! I'm here to review your respiratory assessment. Please share your vitals and I'll respond immediately.
+            <span class="time" id="msgTime1">--:--</span>
           </div>
           <div class="message sent">
-            👤 <strong>You:</strong> Hi Doctor, I'm sharing my current respiratory data from PulmoGuard Pro.
-            <span class="time">10:31 AM</span>
+            👤 <strong>You:</strong> Hello Doctor, I'm sending my respiratory data from PulmoGuard Pro for your review.
+            <span class="time" id="msgTime2">--:--</span>
           </div>
         </div>
         <div class="whatsapp-footer">
-          <input type="text" id="whatsappInput" placeholder="Type a message or share vitals..." onkeypress="if(event.key==='Enter')sendWhatsAppMessage()">
+          <input type="text" id="whatsappInput" placeholder="Type a message to 0753711672..." onkeypress="if(event.key==='Enter')sendWhatsAppMessage()">
           <button class="send-btn" onclick="sendWhatsAppMessage()">➤</button>
-          <button class="btn btn-sm btn-whatsapp" onclick="shareVitalsInChat()" style="border-radius:2rem;">📊 Share Vitals</button>
+          <button class="btn btn-sm btn-whatsapp" onclick="shareVitalsInChat()" style="border-radius:2rem;">📊 Send Vitals</button>
         </div>
       </div>
     </div>
@@ -616,6 +637,7 @@
       <div class="card">
         <div class="card-header">
           <span class="card-title">🔍 Respiratory Assessment</span>
+          <button class="btn btn-sm btn-whatsapp" onclick="shareAssessmentViaWhatsApp()">📲 Send to Doctor</button>
         </div>
         
         <div style="font-weight:600; font-size:0.8rem; margin-bottom:0.3rem;">Wheezing</div>
@@ -662,67 +684,57 @@
         </div>
       </div>
 
-      <!-- DOCTOR DIRECTORY & ACTIONS -->
+      <!-- DOCTOR CONTACT & ACTIONS -->
       <div class="card">
         <div class="tabs">
-          <span class="tab active" data-tab="doctors">👨‍⚕️ Doctors</span>
+          <span class="tab active" data-tab="contact">📱 Contact Doctor</span>
           <span class="tab" data-tab="scenarios">🎯 Scenarios</span>
           <span class="tab" data-tab="export">💾 Export</span>
         </div>
 
-        <!-- Doctors Tab -->
-        <div id="tab-doctors">
-          <div class="doctor-card" onclick="selectDoctor('Dr. Sarah Chen', 'Pulmonologist', '+1234567890', this)" id="doc1">
-            <div class="doctor-avatar">👩‍⚕️</div>
-            <div class="doctor-info">
-              <div class="doctor-name">Dr. Sarah Chen</div>
-              <div class="doctor-specialty">Pulmonologist</div>
-              <div class="doctor-status status-online">🟢 Available Now</div>
-            </div>
-            <button class="btn btn-whatsapp btn-sm" onclick="event.stopPropagation(); openWhatsAppDoctor('+1234567890', 'Dr. Sarah Chen')">💬 WhatsApp</button>
+        <!-- Contact Tab -->
+        <div id="tab-contact">
+          <div class="phone-highlight" style="margin-bottom:0.8rem;">
+            📲 Primary Number: <strong>0753711672</strong>
           </div>
-
-          <div class="doctor-card" onclick="selectDoctor('Dr. James Wilson', 'Respiratory Therapist', '+1987654321', this)" id="doc2">
-            <div class="doctor-avatar">👨‍⚕️</div>
-            <div class="doctor-info">
-              <div class="doctor-name">Dr. James Wilson</div>
-              <div class="doctor-specialty">Respiratory Therapist</div>
-              <div class="doctor-status status-online">🟢 Available Now</div>
-            </div>
-            <button class="btn btn-whatsapp btn-sm" onclick="event.stopPropagation(); openWhatsAppDoctor('+1987654321', 'Dr. James Wilson')">💬 WhatsApp</button>
-          </div>
-
-          <div class="doctor-card" onclick="selectDoctor('Dr. Maria Rodriguez', 'Emergency Medicine', '+1122334455', this)" id="doc3">
-            <div class="doctor-avatar">👩‍⚕️</div>
-            <div class="doctor-info">
-              <div class="doctor-name">Dr. Maria Rodriguez</div>
-              <div class="doctor-specialty">Emergency Medicine</div>
-              <div class="doctor-status status-busy">🟡 Available Soon</div>
-            </div>
-            <button class="btn btn-whatsapp btn-sm" onclick="event.stopPropagation(); openWhatsAppDoctor('+1122334455', 'Dr. Maria Rodriguez')">💬 WhatsApp</button>
-          </div>
-
-          <button class="btn btn-whatsapp w-full mt-2" onclick="openCustomWhatsApp()">
-            📲 Message Custom Doctor Number
+          
+          <button class="btn btn-whatsapp w-full mb-2" onclick="sendFullReportToDoctor()">
+            📲 Send Complete Report via WhatsApp
           </button>
+          
+          <button class="btn btn-whatsapp w-full mb-2" onclick="sendVitalsOnly()">
+            📊 Send Vitals Only via WhatsApp
+          </button>
+          
+          <button class="btn btn-whatsapp w-full mb-2" onclick="sendPatientNotes()">
+            📝 Send Patient Notes via WhatsApp
+          </button>
+
+          <button class="btn btn-danger w-full mb-2" onclick="emergencySOS()">
+            🆘 EMERGENCY - Send Critical Alert
+          </button>
+
+          <p style="font-size:0.75rem; color:var(--text-secondary); text-align:center; margin-top:0.5rem;">
+            All messages go to: <strong>0753711672</strong>
+          </p>
         </div>
 
         <!-- Scenarios Tab -->
         <div id="tab-scenarios" class="hidden">
           <div class="btn-group" style="flex-direction:column;">
-            <button class="btn btn-outline w-full" onclick="loadScenario('normal')">✅ Normal</button>
-            <button class="btn btn-outline w-full" onclick="loadScenario('pneumonia')">🫁 Pneumonia</button>
-            <button class="btn btn-outline w-full" onclick="loadScenario('asthma')">🌬️ Asthma</button>
-            <button class="btn btn-outline w-full" onclick="loadScenario('copd')">🔵 COPD</button>
-            <button class="btn btn-outline w-full" onclick="loadScenario('anaphylaxis')">⚠️ Anaphylaxis</button>
+            <button class="btn btn-outline w-full" onclick="loadScenario('normal')">✅ Normal Parameters</button>
+            <button class="btn btn-outline w-full" onclick="loadScenario('pneumonia')">🫁 Pneumonia Scenario</button>
+            <button class="btn btn-outline w-full" onclick="loadScenario('asthma')">🌬️ Asthma Exacerbation</button>
+            <button class="btn btn-outline w-full" onclick="loadScenario('copd')">🔵 COPD Scenario</button>
+            <button class="btn btn-outline w-full" onclick="loadScenario('anaphylaxis')">⚠️ Anaphylaxis (Critical)</button>
           </div>
         </div>
 
         <!-- Export Tab -->
         <div id="tab-export" class="hidden">
           <div class="btn-group" style="flex-direction:column;">
-            <button class="btn btn-whatsapp w-full" onclick="shareFullReportViaWhatsApp()">📲 Share via WhatsApp</button>
-            <button class="btn btn-accent w-full" onclick="downloadJSON()">📥 Download JSON</button>
+            <button class="btn btn-whatsapp w-full" onclick="sendFullReportToDoctor()">📲 WhatsApp to 0753711672</button>
+            <button class="btn btn-accent w-full" onclick="downloadJSON()">📥 Download JSON Report</button>
             <button class="btn btn-outline w-full" onclick="downloadPrintable()">📄 Printable Report</button>
             <button class="btn btn-outline w-full" onclick="copyToClipboard()">📋 Copy to Clipboard</button>
           </div>
@@ -737,33 +749,36 @@
       <div class="card">
         <div class="card-header">
           <span class="card-title">📋 Clinical Impression</span>
-          <button class="btn btn-sm btn-whatsapp" onclick="shareImpressionViaWhatsApp()">📲 Share</button>
+          <button class="btn btn-sm btn-whatsapp" onclick="sendImpressionToDoctor()">📲 Send Impression</button>
         </div>
         <div class="alert" id="clinicalAlert" style="margin-bottom:0.5rem;">
           <span id="alertIcon">ℹ️</span>
           <span id="impressionText">Normal respiratory status. No concerning findings.</span>
         </div>
-        <textarea id="patientNotes" rows="3" placeholder="Add notes for your doctor: When did symptoms start? Any medications? Other concerns?"></textarea>
-        <button class="btn btn-whatsapp w-full mt-2" onclick="shareNotesViaWhatsApp()">📲 Send Notes to Doctor</button>
+        <textarea id="patientNotes" rows="3" placeholder="Add notes for the doctor at 0753711672: When did symptoms start? Any medications? Other concerns?"></textarea>
+        <button class="btn btn-whatsapp w-full mt-2" onclick="sendPatientNotes()">📲 Send Notes to 0753711672</button>
       </div>
 
       <!-- HISTORY -->
       <div class="card">
         <div class="card-header">
           <span class="card-title">📜 Assessment History</span>
-          <button class="btn btn-sm btn-primary" onclick="recordAssessment()">📝 Record</button>
+          <button class="btn btn-sm btn-primary" onclick="recordAssessment()">📝 Record Now</button>
         </div>
         <div id="historyList" style="max-height:200px; overflow-y:auto; font-size:0.8rem;">
-          <div style="color:var(--text-secondary); text-align:center; padding:1rem;">No records yet. Tap "Record" to save.</div>
+          <div style="color:var(--text-secondary); text-align:center; padding:1rem;">No records yet. Tap "Record Now" to save.</div>
         </div>
-        <button class="btn btn-outline w-full mt-2" onclick="clearHistory()">🗑️ Clear History</button>
+        <div class="btn-group mt-2">
+          <button class="btn btn-outline btn-sm" onclick="clearHistory()">🗑️ Clear</button>
+          <button class="btn btn-whatsapp btn-sm" onclick="sendHistoryToDoctor()">📲 Send History</button>
+        </div>
       </div>
     </div>
 
     <!-- EMERGENCY SOS BUTTON -->
     <div style="text-align:center;">
       <button class="btn btn-danger btn-lg" onclick="emergencySOS()" style="font-size:1.1rem; padding:1rem 2.5rem;">
-        🆘 EMERGENCY SOS - Send Critical Alert
+        🆘 EMERGENCY SOS - Alert Doctor at 0753711672
       </button>
     </div>
 
@@ -771,13 +786,10 @@
     <div class="modal-overlay hidden" id="emergencyModal">
       <div class="modal">
         <h3>🚨 Emergency Medical Alert</h3>
-        <p style="margin-bottom:1rem;">This will send your complete vitals and assessment as an emergency message.</p>
+        <p style="margin-bottom:1rem;">This will send your complete vitals and assessment as an emergency message to <strong>0753711672</strong>.</p>
         <div class="btn-group" style="flex-direction:column; gap:0.8rem;">
           <button class="btn btn-danger w-full" onclick="sendEmergencyWhatsApp()">
-            📲 Send Emergency WhatsApp
-          </button>
-          <button class="btn btn-warning w-full" onclick="sendEmergencyToDoctor()">
-            👨‍⚕️ Send to Selected Doctor
+            📲 Send Emergency to 0753711672
           </button>
           <button class="btn btn-outline w-full" onclick="closeEmergencyModal()">
             Cancel
@@ -790,25 +802,29 @@
     </div>
 
     <div style="text-align:center; font-size:0.75rem; color:var(--text-secondary); padding:0.5rem;">
-      🫁 PulmoGuard Pro v5.0 · WhatsApp Integrated · Offline-First · Emergency Ready
+      🫁 PulmoGuard Pro v6.0 · Doctor Contact: 0753711672 · 24/7 Medical Support · Offline-First
     </div>
   </div>
 
   <script>
     (function() {
+      // ==================== CONFIGURATION ====================
+      const DOCTOR_PHONE = '0753711672';
+      const DOCTOR_NAME = 'Medical Doctor';
+
       // ==================== STATE ====================
       const DEFAULT_STATE = {
         spo2: 98, heartRate: 72, respiratoryRate: 16, temperature: 37.0,
         wheeze: 'none', crackles: 'none', cough: 'none', dyspnea: 'none',
         additionalFindings: [], history: [], patientNotes: '',
-        selectedDoctor: null, lastSaved: null
+        lastSaved: null
       };
 
       let state = loadState();
 
       function loadState() {
         try {
-          const saved = localStorage.getItem('pulmoGuardV5');
+          const saved = localStorage.getItem('pulmoGuardV6');
           if (saved) return { ...DEFAULT_STATE, ...JSON.parse(saved) };
         } catch (e) {}
         return { ...DEFAULT_STATE, history: [] };
@@ -817,120 +833,178 @@
       function saveState() {
         state.patientNotes = document.getElementById('patientNotes')?.value || '';
         state.lastSaved = new Date().toISOString();
-        try { localStorage.setItem('pulmoGuardV5', JSON.stringify(state)); } catch (e) {}
+        try { localStorage.setItem('pulmoGuardV6', JSON.stringify(state)); } catch (e) {}
       }
 
       const $ = (sel) => document.querySelector(sel);
       const $$ = (sel) => document.querySelectorAll(sel);
 
       // ==================== WHATSAPP FUNCTIONS ====================
-      function getWhatsAppLink(phoneNumber, message) {
-        const cleanPhone = phoneNumber.replace(/[^0-9]/g, '');
+      function getWhatsAppLink(message) {
+        const cleanPhone = DOCTOR_PHONE.replace(/[^0-9]/g, '');
         const encoded = encodeURIComponent(message);
         return `https://wa.me/${cleanPhone}?text=${encoded}`;
       }
 
-      function openWhatsApp(phoneNumber, message) {
-        const url = getWhatsAppLink(phoneNumber, message);
+      function openWhatsApp(message) {
+        const url = getWhatsAppLink(message);
         window.open(url, '_blank');
       }
 
-      function generateVitalsSummary() {
+      function generateFullReport() {
         return `*🫁 PULMOGUARD PRO - RESPIRATORY REPORT*
 📅 ${new Date().toLocaleString()}
 ━━━━━━━━━━━━━━━━━━━━
 *VITAL SIGNS:*
-• SpO₂: *${state.spo2}%* ${state.spo2 < 90 ? '⚠️ LOW' : '✅'}
-• Heart Rate: *${state.heartRate} bpm*
-• Respiratory Rate: *${state.respiratoryRate}/min*
-• Temperature: *${state.temperature.toFixed(1)}°C*
+• SpO₂: *${state.spo2}%* ${state.spo2 < 90 ? '⚠️ LOW - NEEDS ATTENTION' : '✅ Normal'}
+• Heart Rate: *${state.heartRate} bpm* ${state.heartRate > 100 ? '⚠️ Tachycardia' : state.heartRate < 50 ? '⚠️ Bradycardia' : '✅ Normal'}
+• Respiratory Rate: *${state.respiratoryRate}/min* ${state.respiratoryRate > 24 ? '⚠️ Tachypnea' : state.respiratoryRate < 10 ? '⚠️ Bradypnea' : '✅ Normal'}
+• Temperature: *${state.temperature.toFixed(1)}°C* ${state.temperature > 38 ? '⚠️ Fever' : '✅ Normal'}
 
-*ASSESSMENT:*
+*RESPIRATORY ASSESSMENT:*
 • Wheezing: ${state.wheeze}
 • Crackles: ${state.crackles}
 • Cough: ${state.cough}
 • Dyspnea: ${state.dyspnea}
-• Additional: ${state.additionalFindings.join(', ') || 'None'}
+• Additional Findings: ${state.additionalFindings.join(', ') || 'None'}
 
-*IMPRESSION:*
-${$('#impressionText')?.textContent || 'Normal'}
+*CLINICAL IMPRESSION:*
+${$('#impressionText')?.textContent || 'Pending assessment'}
 
 ${state.patientNotes ? `*PATIENT NOTES:*
 ${state.patientNotes}` : ''}
 ━━━━━━━━━━━━━━━━━━━━
-Generated by PulmoGuard Pro v5.0`;
+📱 Contact: ${DOCTOR_PHONE}
+Generated by PulmoGuard Pro v6.0`;
       }
 
+      function generateVitalsOnly() {
+        return `*Quick Vitals Update*
+📅 ${new Date().toLocaleTimeString()}
+━━━━━━━━━━━━━━━━━━━━
+SpO₂: ${state.spo2}% | HR: ${state.heartRate} bpm
+RR: ${state.respiratoryRate}/min | Temp: ${state.temperature.toFixed(1)}°C
+━━━━━━━━━━━━━━━━━━━━
+📱 ${DOCTOR_PHONE}`;
+      }
+
+      function generateImpressionOnly() {
+        return `*Clinical Impression*
+📅 ${new Date().toLocaleString()}
+━━━━━━━━━━━━━━━━━━━━
+${$('#impressionText')?.textContent || 'Normal'}
+━━━━━━━━━━━━━━━━━━━━
+Vitals: SpO₂ ${state.spo2}% | HR ${state.heartRate} | RR ${state.respiratoryRate}
+📱 ${DOCTOR_PHONE}`;
+      }
+
+      function generatePatientNotesMessage() {
+        const notes = state.patientNotes || $('#patientNotes')?.value || 'No notes provided';
+        return `*Patient Notes for Doctor*
+📅 ${new Date().toLocaleString()}
+━━━━━━━━━━━━━━━━━━━━
+${notes}
+━━━━━━━━━━━━━━━━━━━━
+Current Vitals: SpO₂ ${state.spo2}% | HR ${state.heartRate} | RR ${state.respiratoryRate}
+📱 Contact: ${DOCTOR_PHONE}`;
+      }
+
+      function generateEmergencyMessage() {
+        return `🚨 *EMERGENCY - URGENT MEDICAL ATTENTION REQUIRED* 🚨
+📅 ${new Date().toLocaleString()}
+━━━━━━━━━━━━━━━━━━━━
+${generateFullReport()}
+━━━━━━━━━━━━━━━━━━━━
+🚨 *PLEASE RESPOND IMMEDIATELY*
+📱 Emergency Contact: ${DOCTOR_PHONE}`;
+      }
+
+      function generateHistoryMessage() {
+        if (!state.history.length) return 'No assessment history available.';
+        let msg = `*Assessment History*
+📅 ${new Date().toLocaleString()}
+━━━━━━━━━━━━━━━━━━━━
+`;
+        state.history.slice().reverse().slice(0, 10).forEach((entry, i) => {
+          msg += `${i+1}. ${new Date(entry.timestamp).toLocaleTimeString()} - SpO₂:${entry.spo2}% HR:${entry.heartRate} RR:${entry.respiratoryRate}
+`;
+        });
+        msg += `━━━━━━━━━━━━━━━━━━━━
+📱 ${DOCTOR_PHONE}`;
+        return msg;
+      }
+
+      // ==================== WHATSAPP SENDING FUNCTIONS ====================
       function quickShareVitals() {
-        const msg = `*Quick Vitals Update*\nSpO₂: ${state.spo2}% | HR: ${state.heartRate} | RR: ${state.respiratoryRate} | Temp: ${state.temperature.toFixed(1)}°C\n\nFull report available upon request.`;
-        if (state.selectedDoctor) {
-          openWhatsApp(state.selectedDoctor.phone, msg);
-          flashMessage(`📲 Vitals sent to ${state.selectedDoctor.name}`);
-        } else {
-          const phone = prompt('Enter WhatsApp number (with country code):', '');
-          if (phone) openWhatsApp(phone, msg);
-        }
+        openWhatsApp(generateVitalsOnly());
+        addMessageToChat('sent', `📊 Vitals shared to ${DOCTOR_PHONE}`);
+        flashMessage('📲 Vitals sent via WhatsApp');
       }
 
       function shareVitalsInChat() {
-        const msg = generateVitalsSummary();
-        addMessageToChat('sent', `📊 *Vitals Shared:*\nSpO₂: ${state.spo2}% | HR: ${state.heartRate} | RR: ${state.respiratoryRate} | Temp: ${state.temperature.toFixed(1)}°C`);
-        if (state.selectedDoctor) {
-          openWhatsApp(state.selectedDoctor.phone, msg);
-          flashMessage('📲 Full vitals opened in WhatsApp');
-        } else {
-          const phone = prompt('Enter doctor WhatsApp number:', '');
-          if (phone) openWhatsApp(phone, msg);
+        openWhatsApp(generateVitalsOnly());
+        addMessageToChat('sent', `📊 Complete vitals sent to doctor at ${DOCTOR_PHONE}`);
+        flashMessage('📲 Vitals sent to doctor');
+      }
+
+      function sendFullReportToDoctor() {
+        openWhatsApp(generateFullReport());
+        addMessageToChat('sent', `📋 Full respiratory report sent to ${DOCTOR_PHONE}`);
+        flashMessage('📲 Complete report sent to doctor');
+      }
+
+      function sendVitalsOnly() {
+        openWhatsApp(generateVitalsOnly());
+        addMessageToChat('sent', `📊 Vitals sent to ${DOCTOR_PHONE}`);
+        flashMessage('📲 Vitals sent');
+      }
+
+      function sendImpressionToDoctor() {
+        openWhatsApp(generateImpressionOnly());
+        addMessageToChat('sent', `📋 Clinical impression sent to ${DOCTOR_PHONE}`);
+        flashMessage('📲 Impression sent');
+      }
+
+      function sendPatientNotes() {
+        const notes = state.patientNotes || $('#patientNotes')?.value || '';
+        if (!notes.trim()) {
+          alert('Please add some notes before sending.');
+          return;
         }
+        openWhatsApp(generatePatientNotesMessage());
+        addMessageToChat('sent', `📝 Patient notes sent to ${DOCTOR_PHONE}`);
+        flashMessage('📲 Notes sent to doctor');
       }
 
-      function shareFullReportViaWhatsApp() {
-        const msg = generateVitalsSummary();
-        if (state.selectedDoctor) {
-          openWhatsApp(state.selectedDoctor.phone, msg);
-          flashMessage(`📲 Full report sent to ${state.selectedDoctor.name}`);
-        } else {
-          const phone = prompt('Enter WhatsApp number:', '');
-          if (phone) openWhatsApp(phone, msg);
+      function shareAssessmentViaWhatsApp() {
+        const msg = `*Respiratory Assessment*
+━━━━━━━━━━━━━━━━━━━━
+Wheezing: ${state.wheeze}
+Crackles: ${state.crackles}
+Cough: ${state.cough}
+Dyspnea: ${state.dyspnea}
+Additional: ${state.additionalFindings.join(', ') || 'None'}
+━━━━━━━━━━━━━━━━━━━━
+Vitals: SpO₂ ${state.spo2}% | HR ${state.heartRate}
+📱 ${DOCTOR_PHONE}`;
+        openWhatsApp(msg);
+        flashMessage('📲 Assessment sent');
+      }
+
+      function sendHistoryToDoctor() {
+        if (!state.history.length) {
+          alert('No history records to send.');
+          return;
         }
+        openWhatsApp(generateHistoryMessage());
+        flashMessage('📲 History sent');
       }
 
-      function shareImpressionViaWhatsApp() {
-        const msg = `*Clinical Impression*\n\n${$('#impressionText')?.textContent}\n\nSpO₂: ${state.spo2}% | HR: ${state.heartRate} | RR: ${state.respiratoryRate}`;
-        if (state.selectedDoctor) {
-          openWhatsApp(state.selectedDoctor.phone, msg);
-        } else {
-          const phone = prompt('Enter WhatsApp number:', '');
-          if (phone) openWhatsApp(phone, msg);
-        }
-      }
-
-      function shareNotesViaWhatsApp() {
-        const notes = $('#patientNotes')?.value || state.patientNotes || 'No notes';
-        const msg = `*Patient Notes:*\n${notes}\n\nVitals: SpO₂ ${state.spo2}% | HR ${state.heartRate} | RR ${state.respiratoryRate}`;
-        if (state.selectedDoctor) {
-          openWhatsApp(state.selectedDoctor.phone, msg);
-          flashMessage('📲 Notes sent to doctor');
-        } else {
-          const phone = prompt('Enter WhatsApp number:', '');
-          if (phone) openWhatsApp(phone, msg);
-        }
-      }
-
-      function openWhatsAppDoctor(phone, name) {
-        const msg = `Hello Dr. ${name},\n\nI'm sharing my respiratory assessment from PulmoGuard Pro:\n\n${generateVitalsSummary()}\n\nPlease review at your earliest convenience. Thank you.`;
-        openWhatsApp(phone, msg);
-        flashMessage(`📲 Opening WhatsApp with ${name}`);
-      }
-
-      function openCustomWhatsApp() {
-        const phone = prompt('Enter doctor\'s WhatsApp number (with country code, no spaces):\n\nExample: 1234567890', '');
-        if (!phone) return;
-        const name = prompt('Doctor\'s name:', 'Doctor');
-        if (!name) return;
-        const msg = `Hello Dr. ${name},\n\n${generateVitalsSummary()}\n\nPlease review. Thank you.`;
-        openWhatsApp(phone, msg);
-        flashMessage(`📲 WhatsApp opened for ${name}`);
+      function sendEmergencyWhatsApp() {
+        openWhatsApp(generateEmergencyMessage());
+        addMessageToChat('sent', `🚨 EMERGENCY ALERT sent to ${DOCTOR_PHONE}`);
+        closeEmergencyModal();
+        flashMessage('🚨 Emergency alert sent!');
       }
 
       function sendWhatsAppMessage() {
@@ -938,11 +1012,8 @@ Generated by PulmoGuard Pro v5.0`;
         const message = input.value.trim();
         if (!message) return;
         addMessageToChat('sent', message);
+        openWhatsApp(message);
         input.value = '';
-        
-        if (state.selectedDoctor) {
-          openWhatsApp(state.selectedDoctor.phone, message);
-        }
       }
 
       function addMessageToChat(type, text) {
@@ -953,43 +1024,6 @@ Generated by PulmoGuard Pro v5.0`;
         div.innerHTML = `${text} <span class="time">${now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</span>`;
         chat.appendChild(div);
         chat.scrollTop = chat.scrollHeight;
-      }
-
-      function selectDoctor(name, specialty, phone, element) {
-        state.selectedDoctor = { name, specialty, phone };
-        $$('.doctor-card').forEach(c => c.classList.remove('selected'));
-        element.classList.add('selected');
-        addMessageToChat('received', `👨‍⚕️ *${name}* (${specialty}) selected. Ready to communicate.`);
-        flashMessage(`✅ ${name} selected for communication`);
-      }
-
-      function sendEmergencyWhatsApp() {
-        const msg = `🚨 *EMERGENCY - URGENT MEDICAL ATTENTION REQUIRED*\n\n${generateVitalsSummary()}\n\n🚨 *PLEASE RESPOND IMMEDIATELY*`;
-        const phone = prompt('EMERGENCY: Enter WhatsApp number to alert:', state.selectedDoctor?.phone || '');
-        if (phone) {
-          openWhatsApp(phone, msg);
-          closeEmergencyModal();
-          flashMessage('🚨 Emergency alert sent!');
-        }
-      }
-
-      function sendEmergencyToDoctor() {
-        if (state.selectedDoctor) {
-          const msg = `🚨 *EMERGENCY - URGENT*\n\n${generateVitalsSummary()}\n\nPlease respond immediately!`;
-          openWhatsApp(state.selectedDoctor.phone, msg);
-          closeEmergencyModal();
-          flashMessage(`🚨 Emergency sent to ${state.selectedDoctor.name}`);
-        } else {
-          alert('Please select a doctor first from the Doctors tab.');
-        }
-      }
-
-      function emergencySOS() {
-        document.getElementById('emergencyModal').classList.remove('hidden');
-      }
-
-      function closeEmergencyModal() {
-        document.getElementById('emergencyModal').classList.add('hidden');
       }
 
       // ==================== SCENARIOS ====================
@@ -1010,7 +1044,7 @@ Generated by PulmoGuard Pro v5.0`;
 
       // ==================== DOWNLOAD & EXPORT ====================
       function downloadJSON() {
-        const data = { ...state, impression: $('#impressionText')?.textContent, exportedAt: new Date().toISOString() };
+        const data = { ...state, impression: $('#impressionText')?.textContent, doctorContact: DOCTOR_PHONE, exportedAt: new Date().toISOString() };
         const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -1020,13 +1054,13 @@ Generated by PulmoGuard Pro v5.0`;
       }
 
       function downloadPrintable() {
-        const report = generateVitalsSummary().replace(/\*/g, '');
+        const report = generateFullReport().replace(/\*/g, '');
         const w = window.open('', '_blank');
-        w.document.write(`<html><head><title>PulmoGuard Report</title><style>body{font-family:Arial;padding:2rem;line-height:1.6}pre{white-space:pre-wrap;background:#f8fafc;padding:1rem;border-radius:1rem}@media print{body{padding:1rem}}</style></head><body><h1>🫁 PulmoGuard Pro Report</h1><pre>${report}</pre><p style="color:#64748b">Generated offline • v5.0</p><script>window.onload=function(){window.print()}<\/script></body></html>`);
+        w.document.write(`<html><head><title>PulmoGuard Report</title><style>body{font-family:Arial;padding:2rem;line-height:1.6}pre{white-space:pre-wrap;background:#f8fafc;padding:1rem;border-radius:1rem}@media print{body{padding:1rem}}</style></head><body><h1>🫁 PulmoGuard Pro Report</h1><pre>${report}</pre><p>Doctor Contact: ${DOCTOR_PHONE}</p><p style="color:#64748b">Generated v6.0</p><script>window.onload=function(){window.print()}<\/script></body></html>`);
       }
 
       function copyToClipboard() {
-        const report = generateVitalsSummary().replace(/\*/g, '');
+        const report = generateFullReport().replace(/\*/g, '');
         navigator.clipboard.writeText(report).then(() => flashMessage('📋 Copied to clipboard')).catch(() => alert('Could not copy'));
       }
 
@@ -1074,6 +1108,7 @@ Generated by PulmoGuard Pro v5.0`;
         updateImpression();
         updateHistoryList();
         updateVitalBoxes();
+        updateMessageTimes();
         saveState();
       }
 
@@ -1084,18 +1119,18 @@ Generated by PulmoGuard Pro v5.0`;
 
       function updateImpression() {
         let findings = [];
-        if (state.spo2 < 85) findings.push('🚨 CRITICAL HYPOXEMIA');
-        else if (state.spo2 < 90) findings.push('⚠️ Hypoxemia');
+        if (state.spo2 < 85) findings.push('🚨 CRITICAL HYPOXEMIA - IMMEDIATE ATTENTION');
+        else if (state.spo2 < 90) findings.push('⚠️ Hypoxemia detected');
         else if (state.spo2 <= 92) findings.push('Mild hypoxemia');
-        if (state.respiratoryRate > 24) findings.push('Tachypnea');
-        if (state.respiratoryRate < 10) findings.push('Bradypnea');
-        if (state.heartRate > 100) findings.push('Tachycardia');
+        if (state.respiratoryRate > 24) findings.push('Tachypnea present');
+        if (state.respiratoryRate < 10) findings.push('Bradypnea detected');
+        if (state.heartRate > 100) findings.push('Tachycardia noted');
         if (state.wheeze !== 'none') findings.push(`Wheezing (${state.wheeze})`);
         if (state.crackles !== 'none') findings.push(`${state.crackles} crackles`);
         if (state.cough !== 'none') findings.push(`${state.cough} cough`);
         if (state.dyspnea !== 'none') findings.push(`${state.dyspnea} dyspnea`);
-        if (state.additionalFindings.includes('cyanosis')) findings.push('CYANOSIS');
-        if (state.additionalFindings.includes('stridor')) findings.push('STRIDOR - AIRWAY URGENT');
+        if (state.additionalFindings.includes('cyanosis')) findings.push('CYANOSIS - URGENT');
+        if (state.additionalFindings.includes('stridor')) findings.push('STRIDOR - AIRWAY EMERGENCY');
         
         const impression = findings.length ? findings.join('; ') + '.' : 'Normal respiratory status. No concerning findings.';
         $('#impressionText').textContent = impression;
@@ -1130,10 +1165,16 @@ Generated by PulmoGuard Pro v5.0`;
       }
 
       function updateVitalBoxes() {
-        const spo2Box = $('#spo2Box');
-        const hrBox = $('#hrBox');
-        spo2Box.classList.toggle('critical', state.spo2 < 85);
-        hrBox.classList.toggle('critical', state.heartRate > 120 || state.heartRate < 40);
+        $('#spo2Box').classList.toggle('critical', state.spo2 < 85);
+        $('#hrBox').classList.toggle('critical', state.heartRate > 120 || state.heartRate < 40);
+      }
+
+      function updateMessageTimes() {
+        const now = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+        const time1 = document.getElementById('msgTime1');
+        const time2 = document.getElementById('msgTime2');
+        if (time1) time1.textContent = now;
+        if (time2) time2.textContent = now;
       }
 
       function flashMessage(msg) {
@@ -1150,6 +1191,15 @@ Generated by PulmoGuard Pro v5.0`;
           icon.textContent = origClass.includes('critical') ? '🚨' : origClass.includes('warning') ? '⚠️' : 'ℹ️';
           text.textContent = origText;
         }, 2500);
+      }
+
+      // ==================== EMERGENCY ====================
+      function emergencySOS() {
+        document.getElementById('emergencyModal').classList.remove('hidden');
+      }
+
+      function closeEmergencyModal() {
+        document.getElementById('emergencyModal').classList.add('hidden');
       }
 
       // ==================== EVENT SETUP ====================
@@ -1225,15 +1275,14 @@ Generated by PulmoGuard Pro v5.0`;
       window.quickShareVitals = quickShareVitals;
       window.shareVitalsInChat = shareVitalsInChat;
       window.sendWhatsAppMessage = sendWhatsAppMessage;
-      window.shareFullReportViaWhatsApp = shareFullReportViaWhatsApp;
-      window.shareImpressionViaWhatsApp = shareImpressionViaWhatsApp;
-      window.shareNotesViaWhatsApp = shareNotesViaWhatsApp;
-      window.openWhatsAppDoctor = openWhatsAppDoctor;
-      window.openCustomWhatsApp = openCustomWhatsApp;
-      window.selectDoctor = selectDoctor;
+      window.sendFullReportToDoctor = sendFullReportToDoctor;
+      window.sendVitalsOnly = sendVitalsOnly;
+      window.sendImpressionToDoctor = sendImpressionToDoctor;
+      window.sendPatientNotes = sendPatientNotes;
+      window.shareAssessmentViaWhatsApp = shareAssessmentViaWhatsApp;
+      window.sendHistoryToDoctor = sendHistoryToDoctor;
       window.emergencySOS = emergencySOS;
       window.sendEmergencyWhatsApp = sendEmergencyWhatsApp;
-      window.sendEmergencyToDoctor = sendEmergencyToDoctor;
       window.closeEmergencyModal = closeEmergencyModal;
       window.loadScenario = loadScenario;
       window.downloadJSON = downloadJSON;
@@ -1246,11 +1295,12 @@ Generated by PulmoGuard Pro v5.0`;
       setup();
       updateAllUI();
       if ($('#patientNotes') && state.patientNotes) $('#patientNotes').value = state.patientNotes;
-      console.log('🫁 PulmoGuard Pro v5.0 Ready');
+      
+      console.log('🫁 PulmoGuard Pro v6.0 Ready');
+      console.log('📱 Doctor Contact:', DOCTOR_PHONE);
       console.log('📲 WhatsApp Integration Active');
-      console.log('👨‍⚕️ Doctor Communication Enabled');
       console.log('💾 Offline Storage Active');
     })();
   </script>
 </body>
-      </html>
+          </html>
