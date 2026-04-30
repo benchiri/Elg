@@ -1,74 +1,171 @@
-/* PROJECT DIRECTORY
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaLux Premium App</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }body {
+  background: #0a0a0a;
+  color: white;
+  min-height: 100vh;
+}
 
-src/ ├── App.jsx ├── main.jsx ├── components/ │    ├── Navbar.jsx │    ├── HeroSection.jsx │    └── Services.jsx ├── pages/ │    └── Home.jsx ├── assets/ │    └── images/ └── styles/ └── global.css
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px;
+}
 
-Paste this code inside App.jsx */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 60px;
+}
 
-export default function PremiumApp() { const stats = [ { title: "Projects", value: "150+" }, { title: "Clients", value: "80+" }, { title: "Success Rate", value: "98%" } ];
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+}
 
-const services = [ "Modern Website Design", "Mobile App UI", "Business Dashboard", "Real Estate Landing Pages" ];
+.btn {
+  background: white;
+  color: black;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-return ( <div className="min-h-screen bg-black text-white"> <div className="max-w-6xl mx-auto px-6 py-8"> {/* Navbar */} <nav className="flex items-center justify-between mb-16"> <h1 className="text-3xl font-bold tracking-wide">NovaLux</h1> <button className="bg-white text-black px-6 py-3 rounded-2xl font-semibold shadow-lg"> Start Now </button> </nav>
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
 
-{/* Hero */}
-    <section className="grid md:grid-cols-2 gap-10 items-center mb-20">
-      <div>
-        <p className="text-sm uppercase tracking-[0.3em] text-white/60 mb-3">
-          Premium Digital Experience
-        </p>
-        <h2 className="text-5xl md:text-6xl font-bold leading-tight mb-6">
-          Elegant App That Actually Works
-        </h2>
-        <p className="text-white/70 text-lg mb-8 leading-relaxed">
-          Beautiful, fast and smooth. Built for real users with a premium
-          dashboard, clean layout and strong first impression.
-        </p>
+h1 {
+  font-size: 54px;
+  margin-bottom: 20px;
+}
 
-        <div className="flex flex-wrap gap-4">
-          <button className="bg-white text-black px-6 py-3 rounded-2xl font-semibold">
-            Launch
-          </button>
-          <button className="border border-white/20 px-6 py-3 rounded-2xl">
-            Explore
-          </button>
-        </div>
-      </div>
+p {
+  color: #cfcfcf;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
 
-      <div className="bg-white/5 border border-white/10 rounded-3xl p-6 shadow-2xl backdrop-blur-xl">
-        <h3 className="text-xl font-semibold mb-6">Live Overview</h3>
-        <div className="grid grid-cols-3 gap-4">
-          {stats.map((item, index) => (
-            <div
-              key={index}
-              className="bg-white/5 rounded-2xl p-4 border border-white/10"
-            >
-              <p className="text-white/60 text-sm">{item.title}</p>
-              <p className="text-2xl font-bold mt-2">{item.value}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+.card {
+  background: #151515;
+  border: 1px solid #2a2a2a;
+  border-radius: 20px;
+  padding: 25px;
+}
 
-    {/* Services */}
-    <section>
-      <h3 className="text-3xl font-bold mb-8">What You Get</h3>
-      <div className="grid md:grid-cols-2 gap-6">
-        {services.map((service, index) => (
-          <div
-            key={index}
-            className="p-6 rounded-3xl border border-white/10 bg-white/5"
-          >
-            <h4 className="text-xl font-semibold">{service}</h4>
-            <p className="text-white/60 mt-2">
-              Premium design quality with smooth user experience and modern
-              business-ready presentation.
-            </p>
-          </div>
-        ))}
-      </div>
-    </section>
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.stat-box {
+  background: #1d1d1d;
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.services {
+  margin-top: 80px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.service-box {
+  background: #151515;
+  padding: 25px;
+  border-radius: 20px;
+  border: 1px solid #2a2a2a;
+}
+
+@media (max-width: 768px) {
+  .hero,
+  .services,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 38px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="logo">NovaLux</div>
+      <button class="btn">Start Now</button>
+    </nav><section class="hero">
+  <div>
+    <h1>Elegant App That Actually Works</h1>
+    <p>
+      Beautiful, fast and smooth. Built for real users with a premium
+      dashboard, clean layout and strong first impression.
+    </p>
+    <button class="btn">Launch App</button>
   </div>
-</div>
 
-); }
+  <div class="card">
+    <h2>Live Overview</h2>
+    <div class="stats">
+      <div class="stat-box">
+        <h3>150+</h3>
+        <p>Projects</p>
+      </div>
+      <div class="stat-box">
+        <h3>80+</h3>
+        <p>Clients</p>
+      </div>
+      <div class="stat-box">
+        <h3>98%</h3>
+        <p>Success</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="service-box">
+    <h3>Modern Website Design</h3>
+    <p>Premium design for business and personal brands.</p>
+  </div>
+
+  <div class="service-box">
+    <h3>Mobile App UI</h3>
+    <p>Luxury mobile interfaces with smooth user experience.</p>
+  </div>
+
+  <div class="service-box">
+    <h3>Business Dashboard</h3>
+    <p>Clean dashboard system with elegant presentation.</p>
+  </div>
+
+  <div class="service-box">
+    <h3>Landing Pages</h3>
+    <p>High-converting landing pages for serious businesses.</p>
+  </div>
+</section>
+
+  </div>
+</body>
+</html>
