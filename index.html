@@ -1,93 +1,243 @@
 <!DOCTYPE html><html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NovaLux Pro</title>
-  <style>
-    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-    body{background:#0b0b0f;color:#fff;min-height:100vh}
-    .container{max-width:1200px;margin:auto;padding:24px}
-    nav{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
-    .logo{font-size:30px;font-weight:700}
-    .btn{padding:14px 24px;border:none;border-radius:14px;font-weight:700;cursor:pointer}
-    .primary{background:#fff;color:#000}
-    .secondary{background:transparent;color:#fff;border:1px solid #333}
-    .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;padding:60px 0}
-    h1{font-size:54px;line-height:1.1;margin-bottom:18px}
-    p{color:#c8c8c8;line-height:1.7}
-    .actions{display:flex;gap:14px;margin-top:24px;flex-wrap:wrap}
-    .card,.box{background:#15151c;border:1px solid #242430;border-radius:22px}
-    .card{padding:28px}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
-    .box{padding:20px;text-align:center}
-    .services{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:60px}
-    .service{padding:24px}
-    .hidden{display:none}
-    .status{margin-top:20px;padding:16px;border-radius:16px;background:#101820;border:1px solid #223}
-    @media(max-width:768px){
-      .hero,.services,.stats{grid-template-columns:1fr}
-      h1{font-size:38px}
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NovaLux Elite</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+body{
+  background:linear-gradient(135deg,#05070d,#0d111c,#111827);
+  color:#fff;
+  min-height:100vh;
+}
+.container{
+  max-width:1300px;
+  margin:auto;
+  padding:30px;
+}
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 0;
+}
+.logo{
+  font-size:34px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.btn{
+  padding:15px 28px;
+  border:none;
+  border-radius:18px;
+  cursor:pointer;
+  font-weight:700;
+  transition:.3s;
+}
+.btn:hover{transform:translateY(-2px)}
+.primary{
+  background:#ffffff;
+  color:#000;
+  box-shadow:0 10px 30px rgba(255,255,255,0.1);
+}
+.secondary{
+  background:rgba(255,255,255,0.05);
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.1);
+}
+.hero{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:30px;
+  align-items:center;
+  padding:80px 0 40px;
+}
+h1{
+  font-size:64px;
+  line-height:1.05;
+  margin-bottom:20px;
+}
+p{
+  color:#c7cad4;
+  line-height:1.8;
+  font-size:17px;
+}
+.actions{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+.glass{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  backdrop-filter:blur(14px);
+  border-radius:28px;
+}
+.card{padding:30px}
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  margin-top:20px;
+}
+.metric{
+  padding:22px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.06);
+}
+.metric h2{
+  font-size:30px;
+  margin-bottom:8px;
+}
+.section-title{
+  font-size:32px;
+  font-weight:800;
+  margin:60px 0 20px;
+}
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.feature{
+  padding:28px;
+}
+.task-area{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+  margin-top:30px;
+}
+input{
+  width:100%;
+  padding:16px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,0.08);
+  background:#0d1320;
+  color:white;
+  margin-top:15px;
+  margin-bottom:15px;
+}
+ul{list-style:none;margin-top:15px}
+li{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:16px;
+  border-radius:16px;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.small-btn{
+  padding:8px 14px;
+  border:none;
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+}
+.status-box{
+  margin-top:20px;
+  padding:18px;
+  border-radius:18px;
+  background:rgba(16,185,129,0.08);
+  border:1px solid rgba(16,185,129,0.2);
+  display:none;
+}
+@media(max-width:900px){
+  .hero,.task-area,.features,.dashboard-grid{grid-template-columns:1fr}
+  h1{font-size:42px}
+}
+</style>
 </head>
 <body>
-  <div class="container">
-    <nav>
-      <div class="logo">NovaLux Pro</div>
-      <button class="btn primary" onclick="startNow()">Start Now</button>
-    </nav><section class="hero">
+<div class="container"><nav>
+  <div class="logo">NovaLux Elite</div>
+  <button class="btn primary" onclick="activateSystem()">Start Experience</button>
+</nav><section class="hero">
   <div>
-    <h1>Elegant App That Actually Works</h1>
+    <h1>Not Just Beautiful.<br>Powerful.</h1>
     <p>
-      Premium dashboard experience with real working buttons, smooth layout,
-      live interaction and a professional modern interface.
-    </p>
-    <div class="actions">
-      <button class="btn primary" onclick="launchApp()">Launch App</button>
-      <button class="btn secondary" onclick="showServices()">Explore Services</button>
+      A premium command center built like a real product — elegant interface,
+      working actions, live task management, interactive dashboard, and a luxury feel.
+    </p><div class="actions">
+  <button class="btn primary" onclick="launchCore()">Launch Core</button>
+  <button class="btn secondary" onclick="scrollTasks()">Open Workspace</button>
+</div>
+
+<div id="statusBox" class="status-box"></div>
+
+  </div>  <div class="glass card" id="dashboardCard">
+    <h2>Executive Dashboard</h2>
+    <div class="dashboard-grid">
+      <div class="metric"><h2>150+</h2><p>Projects</p></div>
+      <div class="metric"><h2>98%</h2><p>Success Rate</p></div>
+      <div class="metric"><h2>80+</h2><p>Clients</p></div>
+      <div class="metric"><h2>24/7</h2><p>Monitoring</p></div>
     </div>
-    <div id="statusBox" class="status hidden"></div>
   </div>
+</section><div class="section-title">Premium Features</div>
+<section class="features">
+  <div class="glass feature"><h3>Smart Dashboard</h3><p>Live system state with dynamic updates and status control.</p></div>
+  <div class="glass feature"><h3>Task Workspace</h3><p>Create, manage and complete live tasks instantly.</p></div>
+  <div class="glass feature"><h3>Luxury Interface</h3><p>Premium polished layout designed for real product feel.</p></div>
+</section><div class="section-title">Live Workspace</div>
+<section class="task-area" id="taskSection">
+  <div class="glass card">
+    <h2>Create New Task</h2>
+    <input id="taskInput" placeholder="Enter your mission..." />
+    <button class="btn primary" onclick="addTask()">Add Task</button>
+  </div>  <div class="glass card">
+    <h2>Mission Queue</h2>
+    <ul id="taskList">
+      <li>
+        Launch premium platform
+        <button class="small-btn" onclick="removeTask(this)">Done</button>
+      </li>
+    </ul>
+  </div>
+</section></div><script>
+function activateSystem(){
+  const box=document.getElementById('statusBox');
+  box.style.display='block';
+  box.innerHTML='System online. NovaLux Elite is now fully activated.';
+}
 
-  <div class="card" id="dashboardCard">
-    <h2>Live Dashboard</h2>
-    <div class="stats">
-      <div class="box"><h3>150+</h3><p>Projects</p></div>
-      <div class="box"><h3>80+</h3><p>Clients</p></div>
-      <div class="box"><h3>98%</h3><p>Success</p></div>
+function launchCore(){
+  const card=document.getElementById('dashboardCard');
+  card.innerHTML=`
+    <h2>Core Engine Running</h2>
+    <div class="dashboard-grid">
+      <div class="metric"><h2>LIVE</h2><p>Status</p></div>
+      <div class="metric"><h2>SECURE</h2><p>Protection</p></div>
+      <div class="metric"><h2>SYNCED</h2><p>Network</p></div>
+      <div class="metric"><h2>READY</h2><p>Deployment</p></div>
     </div>
-  </div>
-</section>
+  `;
+}
 
-<section class="services" id="servicesSection">
-  <div class="card service"><h3>Website Design</h3><p>Clean premium websites for brands and businesses.</p></div>
-  <div class="card service"><h3>Mobile App UI</h3><p>Modern interfaces with luxury feel and smooth experience.</p></div>
-  <div class="card service"><h3>Business Dashboard</h3><p>Powerful dashboard layouts with clear reporting.</p></div>
-  <div class="card service"><h3>Landing Pages</h3><p>High-converting pages built for serious results.</p></div>
-</section>
+function scrollTasks(){
+  document.getElementById('taskSection').scrollIntoView({behavior:'smooth'});
+}
 
-  </div>  <script>
-    function startNow(){
-      const box=document.getElementById('statusBox');
-      box.classList.remove('hidden');
-      box.innerHTML='Welcome to NovaLux Pro. Your premium workspace is now ready.';
-      window.scrollTo({top:0,behavior:'smooth'});
-    }
+function addTask(){
+  const input=document.getElementById('taskInput');
+  const value=input.value.trim();
+  if(!value){
+    alert('Enter a task first');
+    return;
+  }
 
-    function launchApp(){
-      const card=document.getElementById('dashboardCard');
-      card.innerHTML=`
-        <h2>System Activated</h2>
-        <div class="stats">
-          <div class="box"><h3>LIVE</h3><p>Status</p></div>
-          <div class="box"><h3>24/7</h3><p>Support</p></div>
-          <div class="box"><h3>SECURE</h3><p>Protection</p></div>
-        </div>
-      `;
-    }
+  const li=document.createElement('li');
+  li.innerHTML=`${value} <button class="small-btn" onclick="removeTask(this)">Done</button>`;
+  document.getElementById('taskList').appendChild(li);
+  input.value='';
+}
 
-    function showServices(){
-      document.getElementById('servicesSection').scrollIntoView({behavior:'smooth'});
-    }
-  </script></body>
+function removeTask(btn){
+  btn.parentElement.remove();
+}
+</script></body>
 </html>
